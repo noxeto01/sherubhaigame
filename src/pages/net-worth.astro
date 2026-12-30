@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const faqs = [
+  {
+    q: "Kya Sheru Bhai ki koi asli net worth hai?",
+    a: "Nahi! Sheru Bhai ek fictional AI meme character hai, isliye uski koi real-world net worth ya bank account nahi hai. Ye page sirf entertainment aur meme breakdown ke liye banaya gaya hai.",
+  },
+  {
+    q: "Ek Arab mein kitne crore hote hain?",
+    a: "Indian numbering system mein 1 Arab = 100 Crore (1,00,00,00,000 ya 1 Billion) hota hai. Aur 1 Kharab = 100 Arab (10,000 Crore)!",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai Net Worth (Fun Meme Breakdown) — Arban Kharban Tarban Calculator"
+  description="What is Sheru Bhai's net worth? Honest fact check + hilarious fictional 'Arban Kharban Tarban' breakdown in Indian units (Crore, Arab, Kharab, Neel, Padma, Shankh) & interactive calculator."
+  canonicalPath="/net-worth/"
+>
+  <section class="section" style="padding-top: 22px;">
+    <div class="container" style="max-width: 860px;">
+      <span class="eyebrow">💰 Fun Meme Page • Fictional Character</span>
+      <h1>Sheru Bhai <span class="gold-text">Net Worth</span> — Asli Sach &amp; Fun Breakdown</h1>
+      <p style="font-size: 1.04rem;">
+        Google India par roz hazaaron log search karte hain <strong>"Sheru Bhai net worth"</strong>! Pehle seedha sach sun lo: <strong>Sheru Bhai ek fictional AI character hai, koi asli billionaire nahi</strong>, isliye uski real net worth ₹0 hai. Lekin <em>meme universe</em> mein uski daulat ki ginti calculator tod deti hai! 😂🦁
+      </p>
+
+      <!-- Fun Interactive Compare Widget -->
+      <div class="card" style="margin: 20px 0; border-color: var(--gold);">
+        <h2 style="color: var(--gold-bright);">🧮 Compare Your Pocket Money vs Sheru Bhai!</h2>
+        <p>Apne jeb mein jitne rupaye hain wo daalo aur dekho Sheru Bhai ke "Ek Arab" ke saamne kitne second tikte hain:</p>
+        <div class="grid grid-2" style="align-items:end;">
+          <div>
+            <label class="field-label" for="nwInput">Aapke Paas Kitne Rupaye Hain (₹)?</label>
+            <input id="nwInput" type="text" inputmode="numeric" value="500" placeholder="e.g. 500 or 10000" />
+          </div>
+          <button id="nwCalcBtn" class="btn btn-gold" type="button">Compare With Sheru Bhai 🦁</button>
+        </div>
+        <div id="nwResult" style="margin-top: 14px; padding: 14px; border-radius: 12px; background: #0f0c08; border: 1px solid var(--border-strong); color: var(--gold-bright); font-weight: 800;">
+          ₹500 vs Sheru Bhai's 1 Arab (₹1,00,00,00,000): Tumhe 20,00,000 baar pocket money jodna padega tab jaakar Sheru Bhai ki sirf pehli boli match hogi! 😂🔨
+        </div>
+      </div>
+
+      <h2>🏰 Fictional "Meme Assets" Breakdown</h2>
+      <div class="table-wrap" style="margin-top: 12px;">
+        <table>
+          <thead><tr><th>Meme Asset</th><th>Viral Reference</th><th>Meme Valuation</th></tr></thead>
+          <tbody>
+            <tr><td>White Marble Palace &amp; Gold Room</td><td>Sheru Bhai Life Simulator &amp; Reels</td><td>500 Arab (Fictional)</td></tr>
+            <tr><td>Private Schools Bought on Impulse</td><td>"Ab ye mera school hai!"</td><td>100 Crore per school</td></tr>
+            <tr><td>15 Supercars + Golden Helicopter</td><td>Royal Protocol Entries</td><td>10 Kharab (Fictional)</td></tr>
+            <tr><td>Emergency Auction Cash</td><td>"Das hazaar crore? Double likho!"</td><td>Arban Kharban Tarban ∞</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <AdSlot label="Net Worth Page Ad Slot (AdSense Ready)" />
+
+      <div class="cta-row" style="margin-top: 20px;">
+        <a href="/game/" class="btn btn-gold">🔨 Beat Sheru Bhai in Auction Game</a>
+        <a href="/dialogue-generator/" class="btn btn-outline">🎙️ Sheru Bhai Dialogues</a>
+      </div>
+
+      <FaqSection items={faqs} />
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const inp = document.getElementById("nwInput");
+      const out = document.getElementById("nwResult");
+      function calc() {
+        const raw = Number(String(inp.value || "").replace(/[^0-9.]/g, ""));
+        if (!raw || raw <= 0) {
+          out.textContent = "₹0? Koi baat nahi bhai, Sheru Bhai ne kaha: 'Chinta mat kar, Aura free hota hai!' 🦁✨";
+          return;
+        }
+        const ekArab = 1000000000;
+        if (raw >= ekArab) {
+          out.textContent = "Arre Baap Re! ₹" + raw.toLocaleString("en-IN") + "?! Sheru Bhai ne bola: 'Double likho! Is bande ko VIP table do!' 👑🔥";
+        } else {
+          const times = Math.ceil(ekArab / raw).toLocaleString("en-IN");
+          out.textContent = "₹" + raw.toLocaleString("en-IN") + " vs Sheru Bhai's 1 Arab (₹1,00,00,00,000): Tumhe " + times + " baar itne paise jodne padenge tab jaakar Sheru Bhai ki sirf pehli boli match hogi! 😂🔨";
+        }
+      }
+      document.getElementById("nwCalcBtn").addEventListener("click", calc);
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") calc(); });
+    })();
+  </script>
+</BaseLayout>

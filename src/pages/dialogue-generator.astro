@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const famousDialogues = [
+  { line: "Meri boli, ek arab!", hindi: "मेरी बोली, एक अरब!", meaning: "My bid is 1 billion (100 crore). Sabse zyada viral auction dialogue.", use: "Jab koi chhoti price bole aur aapko full boss entry maarni ho." },
+  { line: "Das hazaar crore? Double likho.", hindi: "दस हज़ार करोड़? डबल लिखो।", meaning: "10,000 crore? Make it double! Calm billionaire attitude.", use: "Rivals ko silent karne aur flexing ke liye." },
+  { line: "Arban kharban tarban!", hindi: "अरबन खरबन तरबन!", meaning: "Playful rhyming exaggeration of Arab & Kharab (endless billions).", use: "Reels audio aur funny comments mein." },
+  { line: "Tadban tadban!", hindi: "तड़बन तड़बन!", meaning: "Catchy rhythmic sound/slang paired with Sheru Bhai's absurd wealth.", use: "Funny WhatsApp group replies." },
+  { line: "Trillion trillion dollar / Ghop ghop dollar!", hindi: "ट्रिलियन ट्रिलियन डॉलर!", meaning: "Over-the-top cash rain catchphrase from viral Shorts.", use: "Salary day ya party memes." },
+  { line: "Ab ye mera school hai!", hindi: "अब ये मेरा स्कूल है!", meaning: "Now this school belongs to me! Classic school-buying episode line.", use: "School/college friends group mein." },
+  { line: "Main hoon Sheru Bhai.", hindi: "मैं हूँ शेरू भाई।", meaning: "Signature calm introduction stepping out of a luxury car.", use: "Instagram Bio aur DP caption." },
+  { line: "Entry nahi, poora protocol hai bhai!", hindi: "एंट्री नहीं, पूरा प्रोटोकॉल है भाई!", meaning: "Not just an entry — full royal VIP protocol (also used in Free Fire promos).", use: "Wedding entry, car reels, aur gaming clips." },
+];
+
+const faqs = [
+  {
+    q: "Sheru Bhai ka sabse famous dialogue kaunsa hai?",
+    a: "'Meri boli, ek arab!' aur 'Das hazaar crore? Double likho.' sabse zyada viral dialogues hain, jo auction scenes mein bole jaate hain.",
+  },
+  {
+    q: "'Arban kharban tarban' ka matlab kya hota hai?",
+    a: "Indian numbering system mein Arab (100 Crore) aur Kharab (100 Arab) bohot badi rakam hoti hai. 'Arban kharban tarban' ek funny rhyming meme phrase hai jiska matlab hai 'be-hisaab paisa'.",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai Dialogue Generator & Full Famous Dialogue List (Hinglish + Hindi)"
+  description="Generate personalized funny Sheru Bhai dialogues with your name for WhatsApp Status & Instagram! Plus complete list of viral Sheru Bhai dialogues: Meri boli ek arab, Arban kharban tarban, Double likho & more."
+  canonicalPath="/dialogue-generator/"
+>
+  <section class="section" style="padding-top: 22px;">
+    <div class="container">
+      <span class="eyebrow">🎙️ Interactive Tool + Full List</span>
+      <h1>Sheru Bhai <span class="gold-text">Dialogue Generator</span></h1>
+      <p style="max-width: 680px;">
+        Apna ya apne dost ka naam daalo aur 1 second mein viral <strong>Sheru Bhai Hinglish dialogues</strong> banao — seedha WhatsApp aur Instagram par chipkao!
+      </p>
+
+      <div class="card" style="margin-top: 18px; border-color: var(--border-strong);">
+        <div class="grid grid-2">
+          <div>
+            <label class="field-label" for="dgName">Naam Daalo (Apna ya Dost ka):</label>
+            <input id="dgName" type="text" maxlength="25" placeholder="e.g. Saad, Aman, Rahul..." />
+          </div>
+          <div>
+            <label class="field-label" for="dgMood">Dialogue Style Chuno:</label>
+            <select id="dgMood">
+              <option value="auction">🔨 Auction Boss Flex</option>
+              <option value="school">🏫 School / College Boss</option>
+              <option value="birthday">🎂 Birthday Wish (Sheru Style)</option>
+              <option value="roast">🔥 Dost Ko Funny Roast</option>
+              <option value="status">👑 WhatsApp / Insta Attitude</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button id="dgGenBtn" class="btn btn-gold" type="button">✨ Generate New Dialogue</button>
+          <button id="dgCopyBtn" class="btn btn-outline" type="button">📋 Copy Text</button>
+          <a id="dgWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">📲 Share on WhatsApp</a>
+        </div>
+
+        <div id="dgOutput" style="margin-top: 18px; padding: 18px; border-radius: 14px; background: #0f0c08; border: 1px solid var(--gold); font-size: 1.12rem; font-weight: 800; color: var(--gold-bright); line-height: 1.5;">
+          "Auction hall mein sannata hai... kyunki Boss ki entry ho chuki hai! Meri boli, ek arab! Das hazaar crore? Double likho! 🦁👑"
+        </div>
+      </div>
+
+      <AdSlot label="Dialogue Page Ad Slot (AdSense Ready)" />
+
+      <section class="section" style="padding-bottom: 10px;">
+        <h2>Full Sheru Bhai Famous Dialogue List (Hinglish &amp; हिंदी)</h2>
+        <p>Har viral Sheru Bhai Reel aur Short ke sabse famous dialogues, unka Hindi roop aur matlab — copy button ke saath:</p>
+
+        <div class="grid grid-2" style="margin-top: 14px;">
+          {famousDialogues.map((d) => (
+            <article class="card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <h3 style="color: var(--gold-bright); margin-bottom: 4px;">"{d.line}"</h3>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm copy-line-btn"
+                  data-copy={d.line}
+                  style="flex-shrink:0;"
+                >
+                  Copy
+                </button>
+              </div>
+              <p style="color: var(--text); font-weight: 700; margin-bottom: 6px;">{d.hindi}</p>
+              <p style="font-size: 0.9rem; margin-bottom: 6px;"><strong>Matlab:</strong> {d.meaning}</p>
+              <p style="font-size: 0.85rem; margin-bottom: 0; color: var(--gold);"><strong>Best Use:</strong> {d.use}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div class="card" style="margin-top: 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+        <div>
+          <h3 style="margin-bottom:4px;">In Dialogues Ko Apni Photo Par Lagao!</h3>
+          <p style="margin:0;">Photo Maker mein seedha Sheru Bhai frame + dialogue overlay banao.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/photo-maker/" class="btn btn-gold btn-sm">📸 Photo Maker</a>
+          <a href="/game/" class="btn btn-outline btn-sm">🔨 Auction Game</a>
+        </div>
+      </div>
+
+      <FaqSection items={faqs} />
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const TEMPLATES = {
+        auction: [
+          'Auction hall mein sannata hai... kyunki {N} ki entry ho chuki hai! "Meri boli, ek arab! Das hazaar crore? Double likho!" 🦁👑',
+          'Log lakh-crore ginte reh gaye, aur {N} ne calmly haath utha kar bola: "Arban kharban tarban... poora hall pack kar do!" 🔨💰',
+          'Rival ne bola 500 crore. {N} ne chashma theek kiya aur bola: "Trillion trillion dollar! Baaki change rakh lena." 🕶️💵',
+        ],
+        school: [
+          'Principal ne bola "{N}, late kyun aaye?" {N} ne check sign kiya aur bola: "Ab ye mera school hai! Kal se sabki chhutti!" 🏫👑',
+          'Exam paper dekh kar {N} bola: "Is board ki boli kitni hai? Meri boli ek arab — sabko 100/100 de do!" 📝🦁',
+          'Attendance ki tension chhodo, {N} ke aate hi school mein entry nahi, poora protocol chalta hai! 🚁✨',
+        ],
+        birthday: [
+          'Happy Birthday {N}! 🎂👑 Aaj cake nahi, poori bakery kharidenge! Meri boli, ek arab — party full Sheru Bhai protocol mein hogi! 🦁🎉',
+          'Janamdin mubarak {N} Bhai! 🥳 Tumhara Aura +999999 rahe aur jeb mein hamesha arban kharban tarban! 💸🔥',
+          'Aaj {N} ka birthday hai — koi chhota gift mat laana! Das hazaar crore ka gift? Double likho! 🎁👑',
+        ],
+        roast: [
+          'Jeb mein 10 rupaye ka samosa nahi, par {N} ke sapne dekho: "Meri boli, ek arab!" 😂🦁',
+          'Dost ne chai ke paise maange toh {N} bola: "Ghop ghop dollar! Kal UPI kar dunga, protocol samjho!" ☕💸',
+          '{N} ka attitude bilkul Sheru Bhai jaisa hai — bas white suit aur gold chain EMI par aane baaki hain! 😎🔥',
+        ],
+        status: [
+          'Entry nahi, poora protocol hai bhai! — {N} (Aura +999999) 🦁👑',
+          'Main hoon {N}. Log price puchte hain, hum seedha "Double likho" bolte hain. 🕶️✨',
+          'Shanti se baithe hain iska matlab ye nahi ki boli chhoti hogi — Arban Kharban Tarban! 🔥👑 — {N}',
+        ],
+      };
+
+      let idx = 0;
+      const $ = (id) => document.getElementById(id);
+
+      function generate() {
+        const name = ($("dgName").value || "").trim() || "Boss";
+        const mood = $("dgMood").value;
+        const list = TEMPLATES[mood] || TEMPLATES.auction;
+        const text = list[idx % list.length].replaceAll("{N}", name);
+        idx++;
+        $("dgOutput").textContent = text;
+        $("dgWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(text + " — Apna Sheru Bhai dialogue banao: https://sherubhaigame.pages.dev/dialogue-generator/");
+      }
+
+      $("dgGenBtn").addEventListener("click", generate);
+      $("dgMood").addEventListener("change", generate);
+      $("dgName").addEventListener("input", () => { idx = Math.max(0, idx - 1); generate(); });
+
+      $("dgCopyBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText($("dgOutput").textContent);
+          if (window.showToast) window.showToast("Dialogue copied! 📋");
+        } catch (_) {}
+      });
+
+      document.querySelectorAll(".copy-line-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy || "");
+            if (window.showToast) window.showToast("Copied: " + btn.dataset.copy);
+          } catch (_) {}
+        });
+      });
+
+      generate();
+    })();
+  </script>
+</BaseLayout>

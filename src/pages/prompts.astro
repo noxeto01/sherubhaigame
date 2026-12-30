@@ -1,0 +1,174 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const prompts = [
+  {
+    title: "1. Selfie With Sheru Bhai (Upload Your Photo in Gemini/ChatGPT)",
+    tag: "🔥 #1 Viral",
+    text: "Keep my exact face from the uploaded photo. Create a hyper-realistic 4K cinematic photo of me standing shoulder-to-shoulder with a majestic royal white lion wearing a tailored white suit, thick gold chain, and black aviator sunglasses inside a grand golden marble auction hall. Both of us are smiling calmly with boss aura, warm golden chandeliers, DSLR depth of field, ultra-detailed.",
+  },
+  {
+    title: "2. Auction Hall 'Meri Boli Ek Arab' Scene",
+    tag: "🔨 Auction",
+    text: "Cinematic 4K scene of me (using my uploaded face) sitting at the front VIP table of a luxury billionaire auction next to a royal white lion in a crisp white suit, gold chain and dark sunglasses. The lion is raising a gleaming gold auction paddle while stunned billionaires in suits look back in shock. Dramatic spotlights, Bollywood movie poster lighting.",
+  },
+  {
+    title: "3. Luxury Gold Supercar & Marble Palace",
+    tag: "🚗 Supercar",
+    text: "Using my face from the uploaded photo, place me wearing a sleek black-and-gold blazer standing proudly beside a royal white lion in a white suit and gold chain next to a gleaming golden Lamborghini in front of a massive white marble Indian palace at golden hour sunset. Helicopter parked on the lawn, ultra-realistic 4K photography.",
+  },
+  {
+    title: "4. Royal Bollywood Slow-Motion Entry",
+    tag: "🎬 Entry",
+    text: "Epic wide-angle 4K shot of me (exact face from uploaded image) walking in slow motion beside a tall royal white lion wearing a white tailored suit, red pocket square, gold chain and dark aviators. Luxury black SUVs behind us, golden dust particles and confetti in the air, full VIP protocol, cinematic Indian action film look.",
+  },
+  {
+    title: "5. Desi Wedding VIP Entry With Sheru Bhai",
+    tag: "💍 Wedding",
+    text: "Keep my exact face from the uploaded photo. I am wearing a royal cream-and-gold sherwani walking into a grand Indian wedding palace alongside a dignified white lion in a matching white tuxedo, gold chain and sunglasses. Warm fairy lights, marigold flowers, photographers flashing cameras, 4K realistic photo.",
+  },
+  {
+    title: "6. Buying The Whole School Comedy Scene",
+    tag: "🏫 Funny",
+    text: "Funny cinematic 3D-realistic scene of me (using uploaded face) and a rich white lion in a white suit and sunglasses standing in front of a school gate holding a giant golden briefcase overflowing with cash, confident boss pose, sunny morning light, sharp 4K detail.",
+  },
+  {
+    title: "7. Cricket Stadium VIP Box Boss View",
+    tag: "🏏 IPL Vibe",
+    text: "Using my exact face from the uploaded photo, create a 4K candid photo of me and a royal white lion in a white suit, gold chain and dark shades watching a packed night cricket stadium match from a glass VIP owner's box, stadium floodlights glowing in the background, ultra-sharp.",
+  },
+  {
+    title: "8. Gaming / Free Fire Style Action Poster",
+    tag: "🎮 Gaming",
+    text: "Stylized 3D battle-royale game poster featuring a royal white lion in a crisp white blazer, gold lion medallion, and dark sunglasses stepping out of a golden helicopter onto a tropical island peak, glowing golden aura, dramatic sunset clouds, high-contrast esports artwork.",
+  },
+  {
+    title: "9. 4K Dark Luxury Wallpaper (Sheru Bhai Solo)",
+    tag: "📱 4K Wallpaper",
+    text: "Ultra-detailed 9:16 vertical phone wallpaper of a majestic white lion with a golden mane wearing a tailored white suit, thick gold chain, and dark aviator sunglasses sitting on a velvet throne in a dark obsidian and gold hall, dramatic rim lighting, 4K.",
+  },
+  {
+    title: "10. Chai Tapri Par Billionaire Flex",
+    tag: "☕ Desi Meme",
+    text: "Hilarious realistic 4K street photo in India: me (exact face from uploaded photo) sipping cutting chai in glass cups with a royal white lion in a spotless white suit, thick gold chain and sunglasses at a glowing evening roadside chai stall, luxury Rolls-Royce parked casually behind us.",
+  },
+];
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Make a Photo With Sheru Bhai Using Gemini or ChatGPT",
+  step: [
+    { "@type": "HowToStep", text: "Open Google Gemini or ChatGPT app on your phone." },
+    { "@type": "HowToStep", text: "Upload one clear, front-facing selfie with good lighting." },
+    { "@type": "HowToStep", text: "Copy any Sheru Bhai prompt from this page and paste it below your photo." },
+    { "@type": "HowToStep", text: "Generate, download your 4K image, and optionally add frames/dialogues in our Photo Maker." },
+  ],
+};
+
+const faqs = [
+  {
+    q: "Gemini ya ChatGPT mein Sheru Bhai ke saath photo kaise banayein?",
+    a: "Gemini ya ChatGPT app kholo, '+' button se apni ek clear front-facing selfie upload karo, aur is page se koi bhi prompt copy karke paste kar do. 15–30 seconds mein aapki 4K Sheru Bhai photo ready ho jaayegi!",
+  },
+  {
+    q: "Agar Gemini mera face change kar de toh kya karein?",
+    a: "Prompt ke start mein 'Keep my exact face, hairstyle and skin tone from the uploaded photo' likhna zaroori hai (hamare prompts mein pehle se added hai) aur ek sharp daylight selfie upload karo.",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai AI Photo Prompts for Gemini & ChatGPT (Copy-Paste 4K Prompts)"
+  description="10+ viral copy-paste Sheru Bhai photo prompts for Google Gemini & ChatGPT! Make 4K selfies with Sheru Bhai in auction hall, supercar, marble palace & desi chai stall."
+  canonicalPath="/prompts/"
+  schema={howToSchema}
+>
+  <section class="section" style="padding-top: 22px;">
+    <div class="container">
+      <span class="eyebrow">✨ Gemini &amp; ChatGPT Ready • 1-Tap Copy</span>
+      <h1>Sheru Bhai <span class="gold-text">AI Photo Prompts</span> (4K)</h1>
+      <p style="max-width: 720px;">
+        Apni selfie ke saath <strong>Sheru Bhai 4K photo</strong> banana chahte ho? Neeche diye gaye tested prompts 1-tap mein copy karo aur Google Gemini ya ChatGPT mein paste kar do!
+      </p>
+
+      <!-- Example Art Gallery -->
+      <div class="grid grid-3" style="margin: 20px 0;">
+        <figure class="card" style="padding:10px; margin:0;">
+          <picture>
+            <source srcset="/images/sheru-hero.webp" type="image/webp" />
+            <img src="/images/sheru-hero.jpg" alt="Original Sheru Bhai auction portrait example" width="800" height="800" style="border-radius:10px;" />
+          </picture>
+          <figcaption style="font-size:0.82rem; color:var(--gold-bright); margin-top:8px; text-align:center; font-weight:700;">Style 1: Auction Hall Paddle</figcaption>
+        </figure>
+        <figure class="card" style="padding:10px; margin:0;">
+          <picture>
+            <source srcset="/images/sheru-pose.webp" type="image/webp" />
+            <img src="/images/sheru-pose.jpg" alt="Original Sheru Bhai studio boss pose example" width="800" height="800" style="border-radius:10px;" />
+          </picture>
+          <figcaption style="font-size:0.82rem; color:var(--gold-bright); margin-top:8px; text-align:center; font-weight:700;">Style 2: Royal Studio Boss</figcaption>
+        </figure>
+        <figure class="card" style="padding:10px; margin:0;">
+          <picture>
+            <source srcset="/images/sheru-mansion.webp" type="image/webp" />
+            <img src="/images/sheru-mansion.jpg" alt="Original Sheru Bhai golden supercar and marble palace example" width="1200" height="675" style="border-radius:10px; aspect-ratio:1/1; object-fit:cover;" />
+          </picture>
+          <figcaption style="font-size:0.82rem; color:var(--gold-bright); margin-top:8px; text-align:center; font-weight:700;">Style 3: Supercar &amp; Palace</figcaption>
+        </figure>
+      </div>
+
+      <!-- Step-by-step Hinglish + Hindi Guide -->
+      <div class="card" style="margin-bottom: 22px;">
+        <h2>Kaise Use Karein? (Step-by-Step Guide — Hinglish + हिंदी)</h2>
+        <ol style="color: var(--muted); padding-left: 20px; margin: 8px 0 0;">
+          <li><strong>Step 1:</strong> Apne phone mein <strong>Google Gemini</strong> ya <strong>ChatGPT</strong> app kholo.</li>
+          <li><strong>Step 2:</strong> Ek clear front-facing selfie upload karo jisme aapka chehra saaf dikhe.</li>
+          <li><strong>Step 3:</strong> Neeche se koi bhi prompt <strong>"Copy Prompt"</strong> button dabakar copy karo aur paste kar do.</li>
+          <li><strong>Step 4 (Bonus):</strong> Photo banne ke baad hamare <a href="/photo-maker/">Sheru Bhai Photo Maker</a> mein daal kar <strong>"Meri Boli Ek Arab"</strong> text aur Crown sticker lagao!</li>
+        </ol>
+      </div>
+
+      <AdSlot label="Prompts Page Ad Slot (AdSense Ready)" />
+
+      <!-- Prompts Grid -->
+      <div class="grid grid-2" style="margin-top: 18px;">
+        {prompts.map((p) => (
+          <article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <span class="pill">{p.tag}</span>
+              <h3 style="margin-top: 10px; color: var(--gold-bright);">{p.title}</h3>
+              <p style="font-size: 0.9rem; background:#0f0c08; border:1px solid var(--border); padding:12px; border-radius:10px; color:var(--text); margin-bottom:0;">
+                {p.text}
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm copy-prompt-btn" data-prompt={p.text}>📋 Copy Prompt</button>
+              <a
+                class="btn btn-outline btn-sm"
+                href={"https://wa.me/?text=" + encodeURIComponent("Sheru Bhai AI Photo Prompt: " + p.text + " — More prompts: https://sherubhaigame.pages.dev/prompts/")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📲 Share
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <FaqSection items={faqs} />
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll(".copy-prompt-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.prompt || "");
+          if (window.showToast) window.showToast("AI Prompt copied! Paste in Gemini/ChatGPT ✨");
+        } catch (_) {}
+      });
+    });
+  </script>
+</BaseLayout>

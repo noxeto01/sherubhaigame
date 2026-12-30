@@ -1,0 +1,181 @@
+---
+import "../styles/global.css";
+import { SITE, NAV_LINKS } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = SITE.ogImage,
+  schema,
+} = Astro.props;
+
+const normalizedPath = canonicalPath.endsWith("/") ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = new URL(normalizedPath, SITE.url).toString();
+const currentPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  url: SITE.url,
+  description: "Unofficial Sheru Bhai fan hub with HTML5 Auction Game, in-browser Photo Maker, Dialogue Generator, Gemini/ChatGPT prompts, and Play Store games guide.",
+  inLanguage: ["en-IN", "hi-IN"],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#f5b938" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {schema && (
+      Array.isArray(schema)
+        ? schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)
+        : <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <span class="brand-badge" aria-hidden="true">👑</span>
+          <span>
+            Sheru Bhai Hub
+            <small>Unofficial Fan Site</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          {NAV_LINKS.map((link) => (
+            <a href={link.href} class={currentPath === link.href ? "active" : ""}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">
+          Menu ☰
+        </button>
+      </div>
+      <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile menu">
+        <a href="/">🏠 Home</a>
+        {NAV_LINKS.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 10px;">
+              <span class="brand-badge" aria-hidden="true">👑</span>
+              <span>Sheru Bhai Hub<small>Meri Boli, Ek Arab!</small></span>
+            </a>
+            <p style="font-size: 0.9rem;">
+              India's fan-made Hinglish &amp; Hindi playground for the viral Sheru Bhai trend — play the Auction Game, edit photos in your browser, generate dialogues, and copy Gemini/ChatGPT prompts.
+            </p>
+          </div>
+          <div>
+            <h3 style="color: var(--gold-bright);">Interactive Tools</h3>
+            <ul class="footer-links">
+              <li><a href="/game/">🦁 Sheru Bhai Auction Game</a></li>
+              <li><a href="/photo-maker/">📸 Sheru Bhai Photo Maker</a></li>
+              <li><a href="/dialogue-generator/">🎙️ Dialogue Generator &amp; List</a></li>
+              <li><a href="/prompts/">✨ Gemini &amp; ChatGPT Prompts</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="color: var(--gold-bright);">Guides &amp; Info</h3>
+            <ul class="footer-links">
+              <li><a href="/games/">🎮 Sheru Bhai Games Guide</a></li>
+              <li><a href="/who-is-sheru-bhai/">📖 Sheru Bhai Kaun Hai? (Hindi/Hinglish)</a></li>
+              <li><a href="/net-worth/">💰 Sheru Bhai Net Worth (Fun)</a></li>
+              <li><a href="/privacy/">🔒 Privacy Policy &amp; Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Unofficial Fan Site Disclaimer:</strong> Sheru Bhai Hub is an independent, unofficial fan-made entertainment website created for fun. We are <strong>not affiliated with, endorsed by, or connected to</strong> any original meme creator, Skorax, Garena Free Fire, or any mobile game developer. All artwork on this site is 100% original fan art. Official mobile games are linked directly to the Google Play Store — we never host APK files.
+        </div>
+      </div>
+    </footer>
+
+    <nav class="bottom-bar" aria-label="Quick actions">
+      <a href="/" class={currentPath === "/" ? "active" : ""}>
+        <span class="ico">🏠</span><span>Home</span>
+      </a>
+      <a href="/game/" class={currentPath === "/game/" ? "active" : ""}>
+        <span class="ico">🔨</span><span>Game</span>
+      </a>
+      <a href="/photo-maker/" class={currentPath === "/photo-maker/" ? "active" : ""}>
+        <span class="ico">📸</span><span>Photo</span>
+      </a>
+      <a href="/dialogue-generator/" class={currentPath === "/dialogue-generator/" ? "active" : ""}>
+        <span class="ico">🎙️</span><span>Dialogues</span>
+      </a>
+    </nav>
+
+    <div id="globalToast" class="toast" role="status" aria-live="polite"></div>
+
+    <script is:inline>
+      const btn = document.getElementById("menuToggle");
+      const drawer = document.getElementById("mobileDrawer");
+      if (btn && drawer) {
+        btn.addEventListener("click", () => {
+          const open = drawer.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+      window.showToast = function (msg) {
+        const el = document.getElementById("globalToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      };
+    </script>
+  </body>
+</html>

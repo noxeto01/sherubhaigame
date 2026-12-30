@@ -1,0 +1,185 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const faqs = [
+  {
+    q: "Sheru Bhai kaun hai aur ye itna viral kyun hai?",
+    a: "Sheru Bhai ek viral AI-generated white lion character hai jo white suit, gold chain aur sunglasses pehen kar auctions mein 'Meri boli, ek arab!' aur 'Arban kharban tarban' bol kar sabko outbid karta hai. Oct–Dec 2026 mein Reels, Shorts aur Google Play games ki wajah se ye India ka sabse bada meme trend ban gaya.",
+  },
+  {
+    q: "Kya main Sheru Bhai game bina download kiye khel sakta hoon?",
+    a: "Haan! Hamara Sheru Bhai Auction Game 100% browser mein chalta hai — zero download, zero storage. Cheap Android phones aur slow 4G par bhi smoothly chalta hai aur end mein WhatsApp par share karne ke liye result card bhi banata hai.",
+  },
+  {
+    q: "Sheru Bhai Photo Maker safe hai? Kya meri photo upload hoti hai?",
+    a: "Bilkul safe hai! Photo Maker 100% aapke phone ke browser (HTML5 Canvas) mein kaam karta hai. Aapki koi bhi photo kisi server par upload ya save nahi hoti.",
+  },
+  {
+    q: "Kya ye Sheru Bhai ki official website hai?",
+    a: "Nahi, Sheru Bhai Hub ek unofficial fan-made entertainment site hai. Hum kisi bhi original creator, Skorax, ya Garena Free Fire se affiliated nahi hain.",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai Hub — Auction Game, Photo Maker, Dialogues & AI Prompts (2026)"
+  description="Play the viral Sheru Bhai Auction Game ('Meri boli, ek arab!'), make Sheru Bhai photos in your browser, generate Hinglish dialogues, copy Gemini/ChatGPT prompts & explore Play Store games."
+  canonicalPath="/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">🔥 India's #1 Viral Lion Trend • Unofficial Fan Hub</span>
+        <h1>
+          <span class="gold-text">Meri Boli, Ek Arab!</span><br />
+          Sheru Bhai Game, Photo Maker &amp; Dialogues
+        </h1>
+        <p style="font-size: 1.05rem;">
+          Bina koi heavy APK download kiye browser mein <strong>Sheru Bhai Auction Game</strong> khelo, apni photo par <strong>Sheru Bhai frame</strong> lagao, aur apne naam ke saath viral <strong>Hinglish dialogues</strong> WhatsApp Status par share karo!
+        </p>
+        <div class="cta-row">
+          <a href="/game/" class="btn btn-gold">🔨 Play Auction Game</a>
+          <a href="/photo-maker/" class="btn btn-outline">📸 Make Sheru Photo</a>
+          <a href="/dialogue-generator/" class="btn btn-outline">🎙️ Dialogue Generator</a>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
+          <span class="pill">⚡ 100% Browser-Based</span>
+          <span class="pill">📱 Fast on All Android Phones</span>
+          <span class="pill">🔒 Zero Photo Uploads</span>
+          <span class="pill">💬 1-Tap WhatsApp Share</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <picture>
+          <source srcset="/images/sheru-hero.webp" type="image/webp" />
+          <img
+            src="/images/sheru-hero.jpg"
+            alt="Original fan art of Sheru Bhai, a royal white lion in a white suit, gold chain and sunglasses holding a golden auction paddle"
+            width="800"
+            height="800"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="hero-quote">"Das hazaar crore? Double likho. 🦁👑"</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <AdSlot label="Top Banner Ad Slot (AdSense Ready)" />
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">🎮 Viral Tools — Free &amp; Instant</span>
+      <h2>3 Cheezein Jo Sab WhatsApp Par Share Kar Rahe Hain</h2>
+      <div class="grid grid-3" style="margin-top: 16px;">
+        <article class="card card-hover">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🔨</div>
+          <h3>Sheru Bhai Auction Game</h3>
+          <p>
+            Rich rivals aur Sheru Bhai ke against boli lagao — Lakh, Crore, Arab, Kharab, Neel, Padma, Shankh tak! Jeetne par <strong>Shareable Result Card PNG</strong> banao aur WhatsApp group mein bhejo.
+          </p>
+          <a href="/game/" class="btn btn-gold btn-sm">Abhi Khelo →</a>
+        </article>
+
+        <article class="card card-hover">
+          <div style="font-size: 2rem; margin-bottom: 8px;">📸</div>
+          <h3>Sheru Bhai Photo Maker</h3>
+          <p>
+            Apni photo upload karo (100% browser mein, server par nahi jaati), Sheru Bhai ke saath Side-by-Side frame, Crown, Aura +999999 sticker aur dialogue lagao aur seedha Status lagao!
+          </p>
+          <a href="/photo-maker/" class="btn btn-outline btn-sm">Photo Banao →</a>
+        </article>
+
+        <article class="card card-hover">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🎙️</div>
+          <h3>Dialogue Generator</h3>
+          <p>
+            Apna ya dost ka naam daalo aur instant funny Sheru Bhai Hinglish dialogues, birthday wishes, aur attitude status banao — 1-tap Copy aur WhatsApp Share ke saath.
+          </p>
+          <a href="/dialogue-generator/" class="btn btn-outline btn-sm">Dialogue Banao →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">📚 Trending Guides (Hinglish + हिंदी)</span>
+      <h2>Sheru Bhai Ke Baare Mein Sab Kuch</h2>
+      <div class="grid grid-2" style="margin-top: 16px;">
+        <a href="/prompts/" class="card card-hover" style="display:block; color:inherit;">
+          <span class="pill">🔥 Most Searched</span>
+          <h3 style="margin-top: 10px; color: var(--gold-bright);">Gemini &amp; ChatGPT Sheru Bhai Photo Prompts</h3>
+          <p style="margin-bottom:0;">
+            12+ ready-to-paste AI prompts apni selfie ke saath Sheru Bhai ki 4K photo banane ke liye — auction hall, supercar, royal palace aur Bollywood entry styles.
+          </p>
+        </a>
+
+        <a href="/games/" class="card card-hover" style="display:block; color:inherit;">
+          <span class="pill">🎮 Play Store Guide</span>
+          <h3 style="margin-top: 10px; color: var(--gold-bright);">Sheru Bhai Games Comparison (Life Simulator &amp; More)</h3>
+          <p style="margin-bottom:0;">
+            Skorax ka Sheru Bhai Life Simulator, Gangster City, Free Fire Sheru Bhai collab aur lag-fix tips — sirf official Google Play Store links (no unsafe APKs).
+          </p>
+        </a>
+
+        <a href="/who-is-sheru-bhai/" class="card card-hover" style="display:block; color:inherit;">
+          <span class="pill">📖 Hinglish + हिंदी</span>
+          <h3 style="margin-top: 10px; color: var(--gold-bright);">Sheru Bhai Kaun Hai? (शेरू भाई कौन है — Timeline &amp; Facts)</h3>
+          <p style="margin-bottom:0;">
+            Oct 2026 ke Reels takeover se lekar Dec 2026 Google Play #1 chart aur Free Fire collab tak — poori verified kahani bina fake rumors ke.
+          </p>
+        </a>
+
+        <a href="/net-worth/" class="card card-hover" style="display:block; color:inherit;">
+          <span class="pill">💰 Fun Calculator</span>
+          <h3 style="margin-top: 10px; color: var(--gold-bright);">Sheru Bhai Net Worth — Arban Kharban Tarban Breakdown</h3>
+          <p style="margin-bottom:0;">
+            Kya Sheru Bhai asli billionaire hai? Fun meme net worth chart (Arab, Kharab, Neel, Padma, Shankh) + apni net worth Sheru Bhai se compare karo!
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="display:grid; gap:20px; align-items:center; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        <div>
+          <span class="eyebrow">💬 Share With Friends</span>
+          <h2>Dost Ko Challenge Karo!</h2>
+          <p>
+            WhatsApp group mein bhejo aur dekho kaun sabse badi boli lagata hai — Arab, Kharab ya seedha Shankh!
+          </p>
+          <a
+            class="btn btn-wa"
+            href="https://wa.me/?text=Bhai%20ye%20Sheru%20Bhai%20Auction%20Game%20aur%20Photo%20Maker%20dekha%20kya%3F%20%F0%9F%A6%81%F0%9F%91%91%20Meri%20boli%20ek%20arab!%20Tu%20khel%20ke%20dikha%3A%20https%3A%2F%2Fsherubhaigame.pages.dev%2F"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📲 Share Hub on WhatsApp
+          </a>
+        </div>
+        <picture>
+          <source srcset="/images/sheru-auction.webp" type="image/webp" />
+          <img
+            src="/images/sheru-auction.jpg"
+            alt="Sheru Bhai standing on a golden luxury auction stage"
+            width="1200"
+            height="675"
+            loading="lazy"
+            style="border-radius: 14px; border: 1px solid var(--border-strong);"
+          />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <FaqSection items={faqs} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,667 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const gameSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  name: "Sheru Bhai Auction Game — Meri Boli, Ek Arab!",
+  url: "https://sherubhaigame.pages.dev/game/",
+  genre: ["Arcade", "Clicker", "Casual"],
+  playMode: "SinglePlayer",
+  applicationCategory: "Game",
+  operatingSystem: "Any (HTML5 Web Browser)",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  description: "Free browser-based Sheru Bhai Auction Game where you outbid rich rivals in Arab, Kharab, Neel, Padma and Shankh and generate a shareable WhatsApp result card.",
+};
+
+const faqs = [
+  {
+    q: "Sheru Bhai Auction Game kaise khelna hai?",
+    a: "Apna naam daalo aur 'Start Auction' dabao. Har level mein rival ke against 'BOLI LAGAO!' button tap karke bid badhao. Har 6 taps par 'DOUBLE LIKHO (2x)' power-up charge hota hai. Timer khatam hone se pehle target boli cross karo!",
+  },
+  {
+    q: "Result Card WhatsApp par kaise share karein?",
+    a: "Game khatam hone par (chahe jeeto ya haaro) aapka custom HD Result Card ban jaata hai. 'Share Image Card' dabao (Android phone par seedha WhatsApp/Instagram khul jaata hai) ya 'Download PNG' karke Status par lagao.",
+  },
+  {
+    q: "Kya ye game offline ya slow net par bhi chalega?",
+    a: "Haan! Ek baar page load hone ke baad poora game aur sound effects aapke phone ke browser mein bina internet ke smoothly chalte hain.",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai Auction Game Online — Meri Boli, Ek Arab! (Play Free)"
+  description="Play Sheru Bhai Game online in your browser! Bid Arab, Kharab, Neel, Padma & Shankh against rich rivals, unlock 'Double Likho!' power-up, and download your viral WhatsApp Result Card."
+  canonicalPath="/game/"
+  schema={gameSchema}
+>
+  <style>
+    .game-shell { max-width: 780px; margin: 0 auto; }
+    .stage-card { position: relative; overflow: hidden; border: 2px solid var(--border-strong); background: radial-gradient(circle at top, rgba(245,185,56,0.16), #14100a 65%); }
+    .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .hud-box { background: rgba(11,9,7,0.78); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; text-align: center; }
+    .hud-box small { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hud-box strong { font-size: 1.02rem; color: var(--gold-bright); }
+
+    .arena { display: grid; gap: 14px; align-items: center; text-align: center; }
+    .lion-wrap { position: relative; width: 148px; height: 148px; margin: 0 auto; }
+    .lion-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 0 28px rgba(245,185,56,0.35); transition: transform 0.12s ease; }
+    .lion-wrap.pop img { transform: scale(1.08) rotate(-2deg); }
+    .speech-bubble { background: #fff7e2; color: #1a1204; font-weight: 900; font-size: 0.96rem; padding: 9px 14px; border-radius: 14px; display: inline-block; max-width: 100%; box-shadow: 0 8px 20px rgba(0,0,0,0.45); position: relative; }
+
+    .bid-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bid-panel { background: rgba(11,9,7,0.82); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .bid-panel.you { border-color: var(--gold); box-shadow: inset 0 0 18px rgba(245,185,56,0.12); }
+    .bid-panel small { display: block; font-size: 0.76rem; color: var(--muted); }
+    .bid-val { font-size: clamp(1.1rem, 3.8vw, 1.55rem); font-weight: 900; color: var(--gold-bright); margin-top: 2px; }
+    .bid-panel.rival .bid-val { color: #ff8a8a; }
+
+    .progress-track { height: 14px; border-radius: 999px; background: #0d0a07; border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #d48a00, #ffd978); transition: width 0.12s ease; }
+
+    .tap-controls { display: grid; gap: 10px; margin-top: 14px; }
+    .bid-btn { width: 100%; padding: 18px 20px; font-size: 1.2rem; border-radius: 16px; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .double-btn { width: 100%; padding: 13px 16px; font-size: 1rem; border-radius: 14px; background: linear-gradient(135deg, #ff5e3a, #ffae00); color: #160c02; font-weight: 900; border: none; cursor: pointer; opacity: 0.45; transition: opacity 0.15s, transform 0.12s; }
+    .double-btn.ready { opacity: 1; animation: pulseGold 1s infinite; }
+    @keyframes pulseGold { 0%,100% { box-shadow: 0 0 0 0 rgba(255, 174, 0, 0.55); } 50% { box-shadow: 0 0 0 12px rgba(255, 174, 0, 0); } }
+
+    .result-canvas-wrap { max-width: 420px; margin: 0 auto 16px; border-radius: 16px; overflow: hidden; border: 2px solid var(--gold); box-shadow: var(--shadow); }
+    .result-canvas-wrap canvas { width: 100%; height: auto; display: block; }
+    .hidden { display: none !important; }
+    .float-pop { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); font-weight: 900; color: var(--gold-bright); font-size: 1.25rem; pointer-events: none; text-shadow: 0 3px 10px #000; animation: floatUp 0.65s ease-out forwards; }
+    @keyframes floatUp { from { opacity: 1; transform: translate(-50%, 0) scale(1); } to { opacity: 0; transform: translate(-50%, -44px) scale(1.15); } }
+  </style>
+
+  <section class="section" style="padding-top: 22px;">
+    <div class="container game-shell">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">🔨 HTML5 Browser Game</span>
+          <h1 style="margin-bottom:4px;">Sheru Bhai <span class="gold-text">Auction Game</span></h1>
+        </div>
+        <button id="soundToggle" class="btn btn-outline btn-sm" type="button">🔊 Sound: ON</button>
+      </div>
+
+      <!-- START SCREEN -->
+      <div id="startScreen" class="card stage-card" style="text-align:center;">
+        <div class="lion-wrap" style="margin-bottom:14px;">
+          <img src="/images/sheru-hero.jpg" alt="Sheru Bhai holding golden auction paddle" width="200" height="200" />
+        </div>
+        <h2 style="color:var(--gold-bright);">"Meri Boli, Ek Arab!" — Can You Outbid Sheru Bhai?</h2>
+        <p style="max-width:520px; margin:0 auto 18px;">
+          6 crazy auction levels! Gold Scooter se lekar poora School aur Moon Palace tak kharido. Lakh → Crore → Arab → Kharab → Neel → Padma → Shankh!
+        </p>
+        <div style="max-width:340px; margin:0 auto 16px; text-align:left;">
+          <label class="field-label" for="playerNameInput">Apna Naam Daalo (Result Card par aayega):</label>
+          <input id="playerNameInput" type="text" maxlength="20" placeholder="e.g. Saad Boss, Rahul, Arbaaz..." />
+        </div>
+        <button id="startBtn" class="btn btn-gold" type="button" style="font-size:1.1rem; padding:14px 28px;">
+          🔨 Start Auction Now!
+        </button>
+      </div>
+
+      <!-- PLAY SCREEN -->
+      <div id="playScreen" class="card stage-card hidden">
+        <div class="hud">
+          <div class="hud-box"><small>Level</small><strong id="hudLevel">1 / 6</strong></div>
+          <div class="hud-box"><small>Gavel Timer</small><strong id="hudTimer">12.0s</strong></div>
+          <div class="hud-box"><small>Aura Score</small><strong id="hudAura">0</strong></div>
+        </div>
+
+        <div class="arena">
+          <div>
+            <span id="itemBadge" class="pill">Lot #1</span>
+            <h2 id="itemTitle" style="margin:8px 0 4px;">Golden Scooter + VIP 0001</h2>
+            <p id="itemTarget" style="margin:0; font-size:0.9rem;">Target Boli: 1 Crore</p>
+          </div>
+
+          <div id="lionWrap" class="lion-wrap">
+            <img src="/images/sheru-hero.jpg" alt="Sheru Bhai reacting to your bid" width="148" height="148" />
+          </div>
+          <div>
+            <div id="speechBubble" class="speech-bubble">"Meri boli, ek arab! 🦁"</div>
+          </div>
+
+          <div class="bid-compare">
+            <div class="bid-panel you">
+              <small id="youLabel">Aapki Boli</small>
+              <div id="yourBidText" class="bid-val">0</div>
+            </div>
+            <div class="bid-panel rival">
+              <small id="rivalLabel">Rival Boli</small>
+              <div id="rivalBidText" class="bid-val">0</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); margin-bottom:4px;">
+              <span>Auction Progress</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          </div>
+
+          <div class="tap-controls">
+            <button id="bidBtn" class="btn btn-gold bid-btn" type="button">
+              🔨 BOLI LAGAO! (+Tap Fast)
+            </button>
+            <button id="doubleBtn" class="double-btn" type="button" disabled>
+              ⚡ DOUBLE LIKHO! (Charge: 0/6)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL CLEAR OVERLAY -->
+      <div id="levelClearScreen" class="card stage-card hidden" style="text-align:center;">
+        <div style="font-size:2.8rem;">🏆🔨</div>
+        <h2 id="clearTitle" class="gold-text">SOLD! Lot Jeet Liya!</h2>
+        <p id="clearQuote" style="font-size:1.05rem; color:var(--text); font-weight:700;"></p>
+        <p id="clearBidInfo"></p>
+        <button id="nextLevelBtn" class="btn btn-gold" type="button" style="font-size:1.05rem;">
+          Agla Auction Lot →
+        </button>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div id="resultScreen" class="card stage-card hidden" style="text-align:center;">
+        <span id="resultEyebrow" class="eyebrow">👑 Auction Complete!</span>
+        <h2 id="resultHeadline" class="gold-text">Sheru Bhai Bhi Hil Gaya!</h2>
+        <p id="resultSubtext"></p>
+
+        <div class="result-canvas-wrap">
+          <canvas id="resultCanvas" width="1080" height="1080" aria-label="Shareable Sheru Bhai Auction Result Card"></canvas>
+        </div>
+
+        <div class="cta-row" style="justify-content:center;">
+          <a id="waShareLink" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+            📲 WhatsApp Share
+          </a>
+          <button id="nativeShareBtn" class="btn btn-gold" type="button">
+            📤 Share Image Card
+          </button>
+          <button id="downloadCardBtn" class="btn btn-outline" type="button">
+            ⬇️ Download PNG
+          </button>
+          <button id="playAgainBtn" class="btn btn-outline" type="button">
+            🔁 Play Again
+          </button>
+        </div>
+      </div>
+
+      <AdSlot label="Below Game Ad Slot (AdSense Ready)" />
+
+      <div class="card" style="margin-top: 22px;">
+        <h2>Indian Boli Units — Lakh se Shankh Tak!</h2>
+        <p>Sheru Bhai videos mein jo "Arban Kharban Tarban" suna hai, uska asli Indian numbering system ye hai:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Unit (Hinglish)</th><th>Hindi</th><th>Value</th><th>Game Level</th></tr></thead>
+            <tbody>
+              <tr><td>1 Crore</td><td>१ करोड़</td><td>100 Lakh (10⁷)</td><td>Level 1</td></tr>
+              <tr><td>1 Arab</td><td>१ अरब</td><td>100 Crore (10⁹)</td><td>Level 2</td></tr>
+              <tr><td>1 Kharab</td><td>१ खरब</td><td>100 Arab (10¹¹)</td><td>Level 4</td></tr>
+              <tr><td>1 Neel</td><td>१ नील</td><td>100 Kharab (10¹³)</td><td>Level 5</td></tr>
+              <tr><td>1 Padma</td><td>१ पद्म</td><td>100 Neel (10¹⁵)</td><td>Level 5</td></tr>
+              <tr><td>1 Shankh</td><td>१ शंख</td><td>100 Padma (10¹⁷)</td><td>Level 6 (Boss!)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <FaqSection items={faqs} />
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const LEVELS = [
+        {
+          lot: "Lot #1 • Warmup",
+          item: "Golden Scooter + VIP Number 0001",
+          rival: "Chintu Millionaire",
+          unit: "Lakh",
+          target: 100, // 100 Lakh = 1 Crore
+          displayTarget: "1 Crore",
+          step: 8,
+          rivalRate: 5,
+          time: 12,
+          winLine: "Scooter kya, poora showroom apna hai! 🛵👑",
+        },
+        {
+          lot: "Lot #2 • Classic Viral Scene",
+          item: "Poora Private School Campus",
+          rival: "Principal Sethji",
+          unit: "Crore",
+          target: 100, // 100 Crore = 1 Arab
+          displayTarget: "1 Arab",
+          step: 8,
+          rivalRate: 5.5,
+          time: 12,
+          winLine: "Ab ye mera school hai! Kal se chhutti! 🏫🦁",
+        },
+        {
+          lot: "Lot #3 • Stadium Flex",
+          item: "IPL Final VIP Box + Golden Bat",
+          rival: "Sheikh Al-Cash",
+          unit: "Arab",
+          target: 50,
+          displayTarget: "50 Arab",
+          step: 4,
+          rivalRate: 3,
+          time: 12,
+          winLine: "Meri boli, ek arab nahi, pachaas arab! 🏏🔥",
+        },
+        {
+          lot: "Lot #4 • Mansion Protocol",
+          item: "Private Island + 15 Supercars + Gold Mansion",
+          rival: "Crypto Raja",
+          unit: "Kharab",
+          target: 60,
+          displayTarget: "60 Kharab",
+          step: 4.8,
+          rivalRate: 3.7,
+          time: 13,
+          winLine: "Arban kharban tarban! Island bhi book ho gaya! 🏝️💰",
+        },
+        {
+          lot: "Lot #5 • Mega Boss",
+          item: "Poora Bollywood Studio + Helicopter Fleet",
+          rival: "Dubai Tycoon",
+          unit: "Neel",
+          target: 80,
+          displayTarget: "80 Neel",
+          step: 6.2,
+          rivalRate: 5.1,
+          time: 13,
+          winLine: "Tadban tadban! Entry nahi, poora protocol hai bhai! 🚁✨",
+        },
+        {
+          lot: "Lot #6 • FINAL BOSS",
+          item: "Moon Colony Royal Palace (vs Sheru Bhai!)",
+          rival: "SHERU BHAI HIMSELF",
+          unit: "Shankh",
+          target: 100,
+          displayTarget: "100 Shankh",
+          step: 7.5,
+          rivalRate: 6.6,
+          time: 14,
+          winLine: "Ghop ghop dollar! Trillion trillion dollar! Tumne Sheru Bhai ko bhi hila diya! 🌕👑",
+        },
+      ];
+
+      const CATCHPHRASES = [
+        "Meri boli, ek arab! 🔨",
+        "Das hazaar crore? Double likho! 💸",
+        "Arban kharban tarban! 🦁",
+        "Tadban tadban! 🔥",
+        "Ghop ghop dollar! 💵",
+        "Trillion trillion dollar! 👑",
+        "Entry nahi, poora protocol hai! 🚁",
+        "Aura +999999! ✨",
+      ];
+
+      let soundOn = true;
+      let audioCtx = null;
+      let playerName = "Boss";
+      let levelIdx = 0;
+      let yourBid = 0;
+      let rivalBid = 0;
+      let timeLeft = 12;
+      let auraScore = 0;
+      let charge = 0;
+      let highestBidLabel = "1 Lakh";
+      let timerId = null;
+      let rivalId = null;
+      let active = false;
+
+      const heroImg = new Image();
+      heroImg.crossOrigin = "anonymous";
+      heroImg.src = "/images/sheru-hero.jpg";
+
+      const $ = (id) => document.getElementById(id);
+
+      function beep(freq, dur, type = "triangle", gainVal = 0.08) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function formatBid(val, unit) {
+        const rounded = Math.max(0, Math.round(val));
+        if (unit === "Lakh" && rounded >= 100) return (rounded / 100).toFixed(1).replace(/.0$/, "") + " Crore";
+        if (unit === "Crore" && rounded >= 100) return (rounded / 100).toFixed(1).replace(/.0$/, "") + " Arab";
+        return rounded + " " + unit;
+      }
+
+      function spawnFloat(text) {
+        const el = document.createElement("div");
+        el.className = "float-pop";
+        el.textContent = text;
+        $("playScreen").appendChild(el);
+        setTimeout(() => el.remove(), 650);
+      }
+
+      function updateUI() {
+        const lv = LEVELS[levelIdx];
+        $("hudLevel").textContent = (levelIdx + 1) + " / " + LEVELS.length;
+        $("hudTimer").textContent = Math.max(0, timeLeft).toFixed(1) + "s";
+        $("hudAura").textContent = auraScore.toLocaleString("en-IN");
+        $("yourBidText").textContent = formatBid(yourBid, lv.unit);
+        $("rivalBidText").textContent = formatBid(rivalBid, lv.unit);
+
+        const pct = Math.min(100, Math.round((yourBid / lv.target) * 100));
+        $("progressPct").textContent = pct + "%";
+        $("progressFill").style.width = pct + "%";
+
+        const dbl = $("doubleBtn");
+        if (charge >= 6) {
+          dbl.disabled = false;
+          dbl.classList.add("ready");
+          dbl.textContent = "⚡ DOUBLE LIKHO! (TAP NOW — 2x BOOST!)";
+        } else {
+          dbl.disabled = true;
+          dbl.classList.remove("ready");
+          dbl.textContent = "⚡ DOUBLE LIKHO! (Charge: " + charge + "/6)";
+        }
+      }
+
+      function startLevel(idx) {
+        levelIdx = idx;
+        const lv = LEVELS[idx];
+        yourBid = 0;
+        rivalBid = Math.round(lv.target * 0.12);
+        timeLeft = lv.time;
+        charge = 0;
+        active = true;
+
+        $("startScreen").classList.add("hidden");
+        $("levelClearScreen").classList.add("hidden");
+        $("resultScreen").classList.add("hidden");
+        $("playScreen").classList.remove("hidden");
+
+        $("itemBadge").textContent = lv.lot;
+        $("itemTitle").textContent = lv.item;
+        $("itemTarget").textContent = "Target Boli: " + lv.displayTarget + " (Rival ko harao!)";
+        $("youLabel").textContent = playerName + " ki Boli";
+        $("rivalLabel").textContent = lv.rival;
+        $("speechBubble").textContent = CATCHPHRASES[idx % CATCHPHRASES.length];
+        updateUI();
+
+        clearInterval(timerId);
+        clearInterval(rivalId);
+
+        timerId = setInterval(() => {
+          if (!active) return;
+          timeLeft -= 0.1;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            updateUI();
+            if (yourBid >= rivalBid && yourBid >= lv.target * 0.85) {
+              winLevel();
+            } else {
+              endGame(false);
+            }
+          } else {
+            updateUI();
+          }
+        }, 100);
+
+        rivalId = setInterval(() => {
+          if (!active) return;
+          rivalBid = Math.min(lv.target * 0.96, rivalBid + lv.rivalRate * (0.7 + Math.random() * 0.6));
+          updateUI();
+        }, 1150);
+      }
+
+      function winLevel() {
+        active = false;
+        clearInterval(timerId);
+        clearInterval(rivalId);
+        const lv = LEVELS[levelIdx];
+        highestBidLabel = formatBid(Math.max(yourBid, lv.target), lv.unit);
+        auraScore += (levelIdx + 1) * 5000 + Math.round(timeLeft * 300);
+
+        beep(523, 0.12, "triangle", 0.1);
+        setTimeout(() => beep(659, 0.12, "triangle", 0.1), 110);
+        setTimeout(() => beep(784, 0.22, "triangle", 0.12), 220);
+
+        if (levelIdx >= LEVELS.length - 1) {
+          endGame(true);
+          return;
+        }
+
+        $("playScreen").classList.add("hidden");
+        $("levelClearScreen").classList.remove("hidden");
+        $("clearTitle").textContent = "SOLD! " + lv.item + " Tumhara!";
+        $("clearQuote").textContent = '"' + lv.winLine + '"';
+        $("clearBidInfo").textContent = "Winning Boli: " + highestBidLabel + " • Aura: " + auraScore.toLocaleString("en-IN");
+      }
+
+      function getRank(wonAll, levelsCleared) {
+        if (wonAll) return { title: "SHERU BHAI BHI HIL GAYA!", badge: "TRILLION TRILLION DOLLAR KING" };
+        if (levelsCleared >= 4) return { title: "ASLI ARBAN KHARBAN BOSS!", badge: "FULL PROTOCOL BILLIONAIRE" };
+        if (levelsCleared >= 2) return { title: "EK ARAB KA MALIK!", badge: "SCHOOL BUYER LEGEND" };
+        return { title: "NAYA AUCTION KHILADI!", badge: "AURA LOADING..." };
+      }
+
+      function drawResultCard(wonAll, levelsCleared) {
+        const canvas = $("resultCanvas");
+        const ctx = canvas.getContext("2d");
+        const W = 1080, H = 1080;
+        const rank = getRank(wonAll, levelsCleared);
+
+        // Background
+        const grad = ctx.createRadialGradient(W / 2, 240, 60, W / 2, H / 2, 760);
+        grad.addColorStop(0, "#2f220e");
+        grad.addColorStop(0.55, "#120e08");
+        grad.addColorStop(1, "#070604");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Gold double border
+        ctx.strokeStyle = "#f5b938";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+        ctx.strokeStyle = "rgba(255,217,120,0.4)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+
+        // Top Pill
+        ctx.fillStyle = "#f5b938";
+        ctx.beginPath();
+        ctx.roundRect(240, 74, 600, 64, 32);
+        ctx.fill();
+        ctx.fillStyle = "#160f04";
+        ctx.font = "900 32px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("👑 SHERU BHAI AUCTION RESULT 🔨", W / 2, 117);
+
+        // Circular Lion Portrait
+        const cx = W / 2, cy = 330, r = 155;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        if (heroImg.complete && heroImg.naturalWidth > 0) {
+          ctx.drawImage(heroImg, cx - r, cy - r, r * 2, r * 2);
+        } else {
+          ctx.fillStyle = "#2b2110";
+          ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        }
+        ctx.restore();
+        ctx.strokeStyle = "#ffd978";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Player Name
+        ctx.fillStyle = "#c9beaa";
+        ctx.font = "700 34px system-ui, sans-serif";
+        ctx.fillText(playerName.toUpperCase() + " KI HIGHEST BOLI", W / 2, 558);
+
+        // Huge Bid Text
+        ctx.fillStyle = "#ffd978";
+        ctx.font = "900 94px system-ui, sans-serif";
+        ctx.fillText(highestBidLabel.toUpperCase(), W / 2, 662);
+
+        // Rank Banner
+        ctx.fillStyle = "rgba(245, 185, 56, 0.16)";
+        ctx.strokeStyle = "#f5b938";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(110, 706, 860, 140, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 44px system-ui, sans-serif";
+        ctx.fillText(rank.title, W / 2, 768);
+        ctx.fillStyle = "#f5b938";
+        ctx.font = "800 28px system-ui, sans-serif";
+        ctx.fillText(rank.badge + "  •  AURA +" + auraScore.toLocaleString("en-IN"), W / 2, 818);
+
+        // Quote + Site URL footer
+        ctx.fillStyle = "#fbf6eb";
+        ctx.font = "italic 700 30px system-ui, sans-serif";
+        ctx.fillText('"Das hazaar crore? Double likho!"', W / 2, 922);
+
+        ctx.fillStyle = "#f5b938";
+        ctx.font = "800 30px system-ui, sans-serif";
+        ctx.fillText("Play Free: sherubhaigame.pages.dev/game/", W / 2, 994);
+      }
+
+      function endGame(wonAll) {
+        active = false;
+        clearInterval(timerId);
+        clearInterval(rivalId);
+
+        const lv = LEVELS[levelIdx];
+        if (!wonAll && yourBid > 0 && levelIdx === 0) {
+          highestBidLabel = formatBid(yourBid, lv.unit);
+        }
+        const levelsCleared = wonAll ? LEVELS.length : levelIdx;
+        const rank = getRank(wonAll, levelsCleared);
+
+        $("playScreen").classList.add("hidden");
+        $("levelClearScreen").classList.add("hidden");
+        $("resultScreen").classList.remove("hidden");
+
+        $("resultEyebrow").textContent = wonAll ? "👑 ALL 6 LEVELS CLEARED!" : "🔨 AUCTION OVER • LEVEL " + (levelIdx + 1);
+        $("resultHeadline").textContent = rank.title;
+        $("resultSubtext").textContent = playerName + " ki highest boli: " + highestBidLabel + " | Aura Score: " + auraScore.toLocaleString("en-IN");
+
+        drawResultCard(wonAll, levelsCleared);
+
+        const shareMsg = "Meri boli " + highestBidLabel + " — " + rank.title + " 🦁👑 (" + playerName + " • Aura +" + auraScore.toLocaleString("en-IN") + ")! Tu mujhse zyada boli laga ke dikha: https://sherubhaigame.pages.dev/game/";
+        $("waShareLink").href = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
+      }
+
+      $("soundToggle").addEventListener("click", () => {
+        soundOn = !soundOn;
+        $("soundToggle").textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      });
+
+      $("startBtn").addEventListener("click", () => {
+        const val = ($("playerNameInput").value || "").trim();
+        playerName = val || "Boss";
+        auraScore = 0;
+        highestBidLabel = "10 Lakh";
+        beep(440, 0.12);
+        startLevel(0);
+      });
+
+      $("bidBtn").addEventListener("click", () => {
+        if (!active) return;
+        const lv = LEVELS[levelIdx];
+        yourBid += lv.step;
+        charge = Math.min(6, charge + 1);
+        auraScore += 250 * (levelIdx + 1);
+        beep(360 + charge * 45, 0.07, "triangle", 0.08);
+
+        const wrap = $("lionWrap");
+        wrap.classList.add("pop");
+        setTimeout(() => wrap.classList.remove("pop"), 110);
+        spawnFloat("+" + lv.step + " " + lv.unit + "!");
+
+        if (charge % 3 === 0) {
+          $("speechBubble").textContent = CATCHPHRASES[Math.floor(Math.random() * CATCHPHRASES.length)];
+        }
+
+        if (yourBid >= lv.target) {
+          winLevel();
+        } else {
+          updateUI();
+        }
+      });
+
+      $("doubleBtn").addEventListener("click", () => {
+        if (!active || charge < 6) return;
+        const lv = LEVELS[levelIdx];
+        charge = 0;
+        yourBid = Math.max(yourBid + lv.step * 3, Math.round(yourBid * 1.65));
+        auraScore += 2500 * (levelIdx + 1);
+        beep(180, 0.22, "sawtooth", 0.12);
+        $("speechBubble").textContent = "DAS HAZAAR CRORE? DOUBLE LIKHO!! 🔥👑";
+        spawnFloat("⚡ DOUBLE LIKHO! ⚡");
+
+        if (yourBid >= lv.target) {
+          winLevel();
+        } else {
+          updateUI();
+        }
+      });
+
+      $("nextLevelBtn").addEventListener("click", () => {
+        startLevel(levelIdx + 1);
+      });
+
+      $("playAgainBtn").addEventListener("click", () => {
+        $("resultScreen").classList.add("hidden");
+        $("startScreen").classList.remove("hidden");
+      });
+
+      $("downloadCardBtn").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = "sheru-bhai-boli-result.png";
+        link.href = $("resultCanvas").toDataURL("image/png");
+        link.click();
+        if (window.showToast) window.showToast("Result Card PNG downloaded! 👑");
+      });
+
+      $("nativeShareBtn").addEventListener("click", async () => {
+        const canvas = $("resultCanvas");
+        try {
+          const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+          if (blob && navigator.canShare) {
+            const file = new File([blob], "sheru-bhai-boli.png", { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: "Sheru Bhai Auction Result",
+                text: "Meri boli " + highestBidLabel + "! Tu hara ke dikha: https://sherubhaigame.pages.dev/game/",
+                files: [file],
+              });
+              return;
+            }
+          }
+        } catch (_) {}
+        $("downloadCardBtn").click();
+      });
+    })();
+  </script>
+</BaseLayout>

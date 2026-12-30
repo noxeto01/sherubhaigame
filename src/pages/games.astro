@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const playGames = [
+  {
+    name: "Sheru Bhai Life Simulator Game",
+    dev: "Skorax",
+    style: "Open-World 3D Lion + Mansion + 15 Supercars + Jets & Helicopter",
+    note: "Launched Nov 2026; topped Google Play India free games chart in Dec 2026.",
+    url: "https://play.google.com/store/apps/details?id=com.Skorax.SheruBhaiGame&hl=en_IN&gl=IN",
+  },
+  {
+    name: "Sheru Bhai: Gangster City",
+    dev: "PBGS",
+    style: "3D Open-World Action & City Missions",
+    note: "Mission-based city simulator inspired by the Sheru Bhai trend.",
+    url: "https://play.google.com/store/apps/details?id=com.pbgs.gt.gangster.city.crime.mafia.game&hl=en_IN&gl=IN",
+  },
+  {
+    name: "Sheru Bhai Ke Royal Life Game",
+    dev: "HPL",
+    style: "Royal Lifestyle & Driving Simulator",
+    note: "Focuses on luxury driving and royal city exploration.",
+    url: "https://play.google.com/store/apps/details?id=com.hpl.gangster.game&hl=en_IN&gl=IN",
+  },
+  {
+    name: "Sheru Bhai Aura Rich Life Game",
+    dev: "HHA",
+    style: "Luxury Car Driving & Rich Life Sim",
+    note: "Car racing & billionaire lifestyle simulator.",
+    url: "https://play.google.com/store/apps/details?id=com.hha.car.drivinggame.car.racing.simulator&hl=en_IN&gl=IN",
+  },
+  {
+    name: "Sheru Bhai Wala Monster Truck",
+    dev: "SCG",
+    style: "Monster Truck Stunt & Derby",
+    note: "Lightweight casual stunt game for low-storage phones.",
+    url: "https://play.google.com/store/apps/details?id=com.scg.crazy.monster.truck.derby.game&hl=en_IN&gl=IN",
+  },
+];
+
+const faqs = [
+  {
+    q: "Asli Sheru Bhai game kaunsa hai Google Play Store par?",
+    a: "Sabse popular aur viral game Skorax ka 'Sheru Bhai Life Simulator Game' hai (Nov 2026 mein launch hua). Ye official Google Play Store par free available hai — hamesha Play Store se hi download karein, unknown websites se APK mat download karein.",
+  },
+  {
+    q: "Kya Free Fire mein bhi Sheru Bhai aaya hai?",
+    a: "Haan! 24 December 2026 ko Garena Free Fire ne official Sheru Bhai themed content (voice lines / royal protocol promos) launch kiya.",
+  },
+  {
+    q: "2GB ya 3GB RAM phone mein Sheru Bhai 3D game lag kyun karta hai?",
+    a: "3D open-world games zyada RAM lete hain. Settings mein graphics ko 'Low' rakho, background apps band karo, aur kam se kam 1.5GB free storage rakho. Ya phir bina download kiye hamara lightweight HTML5 Sheru Bhai Auction Game khelo!",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai Game Download Guide & Comparison (Life Simulator 3D, Free Fire & Online)"
+  description="Compare the top official Google Play Store Sheru Bhai games (Skorax Sheru Bhai Life Simulator, Gangster City, Royal Life) + Garena Free Fire Dec 2026 collab & Android lag-fix tips. Safe Play Store links only."
+  canonicalPath="/games/"
+>
+  <section class="section" style="padding-top: 22px;">
+    <div class="container">
+      <span class="eyebrow">🎮 Safe Play Store Guide • Zero Unsafe APKs</span>
+      <h1>Sheru Bhai <span class="gold-text">Games Guide &amp; Comparison</span></h1>
+      <p style="max-width: 740px;">
+        December 2026 mein <strong>Sheru Bhai simulator games</strong> ne Google Play Store India ke <strong>Top 3 Free Games</strong> par kabza kar liya (BGMI aur Free Fire MAX se bhi aage)! Yahan sabse popular official Play Store games ka honest Hinglish comparison hai — bina kisi fake APK link ke.
+      </p>
+
+      <!-- Instant Browser Game Banner -->
+      <div class="card" style="margin: 18px 0; border-color: var(--gold); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+        <div>
+          <span class="pill">⚡ 0 MB Download</span>
+          <h2 style="margin-top:8px; margin-bottom:4px;">Storage Full Hai? Browser Mein Abhi Khelo!</h2>
+          <p style="margin:0;">Hamara <strong>Sheru Bhai Auction Game</strong> bina install kiye seedha Chrome mein chalta hai.</p>
+        </div>
+        <a href="/game/" class="btn btn-gold">🔨 Play Auction Game Now</a>
+      </div>
+
+      <h2 style="margin-top: 26px;">Top 5 Official Google Play Store Sheru Bhai Games</h2>
+      <div class="table-wrap" style="margin-top: 12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Game Name</th>
+              <th>Developer</th>
+              <th>Gameplay Style</th>
+              <th>Official Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            {playGames.map((g) => (
+              <tr>
+                <td><strong style="color:var(--text);">{g.name}</strong><br /><small>{g.note}</small></td>
+                <td>{g.dev}</td>
+                <td>{g.style}</td>
+                <td>
+                  <a href={g.url} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-outline btn-sm">
+                    Play Store ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <AdSlot label="Games Guide Ad Slot (AdSense Ready)" />
+
+      <div class="grid grid-2" style="margin-top: 20px;">
+        <article class="card">
+          <h3>🔥 Garena Free Fire x Sheru Bhai (Dec 24, 2026)</h3>
+          <p>
+            24 December 2026 ko Garena Free Fire ne official promo ("Entry nahi, poora protocol hai bhai! 🚁") ke saath Sheru Bhai themed in-game content aur voice lines drop kiye. Free Fire players hamesha sirf official in-game events se hi rewards claim karein — fake "redeem code generator" websites se bachein!
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>🛠️ 2GB / 3GB RAM Android Lag-Fix Tips</h3>
+          <ul style="color: var(--muted); padding-left: 18px; margin: 0;">
+            <li>Game ke andar Graphics ko <strong>Low / Smooth</strong> par set karein.</li>
+            <li>Khelne se pehle Instagram, YouTube aur background apps close karein.</li>
+            <li>Phone mein kam se kam <strong>1.5 GB storage</strong> khaali rakhein.</li>
+            <li>Kabhi bhi third-party site se "Mod APK" download na karein — malware aur account ban ka khatra hota hai.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h2>शेरू भाई का गेम डाउनलोड कैसे करें? (Hindi Guide)</h2>
+        <p style="margin-bottom:0;">
+          अगर आप <strong>शेरू भाई का गेम (Sheru Bhai Life Simulator Game)</strong> डाउनलोड करना चाहते हैं, तो ऊपर दी गई टेबल में दिए गए आधिकारिक <strong>Google Play Store</strong> लिंक पर क्लिक करें। ध्यान रखें कि अनजान वेबसाइट से APK फाइल डाउनलोड करना सुरक्षित नहीं होता। अगर आपके फोन में स्टोरेज कम है, तो आप बिना कुछ डाउनलोड किए हमारा <a href="/game/">शेरू भाई ऑक्शन गेम</a> सीधे ब्राउज़र में खेल सकते हैं।
+        </p>
+      </div>
+
+      <FaqSection items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

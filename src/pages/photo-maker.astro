@@ -1,0 +1,420 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Sheru Bhai Photo Maker — Frames, Stickers & Dialogue Overlay",
+  url: "https://sherubhaigame.pages.dev/photo-maker/",
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "Any (In-Browser HTML5 Canvas)",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  description: "Free 100% in-browser Sheru Bhai Photo Maker. Add side-by-side Sheru Bhai frames, gold crowns, sunglasses, Aura badges and Hinglish dialogue overlays without uploading your photo.",
+};
+
+const faqs = [
+  {
+    q: "Kya meri photo kisi server par upload hoti hai?",
+    a: "Bilkul nahi! Ye poora Photo Maker HTML5 Canvas use karke aapke apne phone ya laptop ke browser mein photo edit karta hai. Aapki photo aapke device se bahar nahi jaati.",
+  },
+  {
+    q: "Instagram aur WhatsApp Status ke liye kaunsa frame best hai?",
+    a: "WhatsApp Status aur Reels ke liye 'WhatsApp Status (9:16)' frame chuno. Instagram post aur DP ke liye 'Side-by-Side with Sheru Bhai' ya 'Auction VIP Frame' best hai.",
+  },
+  {
+    q: "AI wali realistic photo Sheru Bhai ke saath kaise banayein?",
+    a: "Agar aapko Gemini ya ChatGPT se realistic 3D photo banani hai, toh hamare Gemini & ChatGPT Prompts page par jao aur 1-tap prompt copy karo!",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai Photo Maker Online — Free Frames, Stickers & Status Editor"
+  description="Make viral Sheru Bhai photos right in your browser! Add Side-by-Side Sheru Bhai frames, Aura +999999 badges, crowns, and Hinglish dialogue overlays. 100% private, zero uploads."
+  canonicalPath="/photo-maker/"
+  schema={appSchema}
+>
+  <style>
+    .maker-grid { display: grid; gap: 20px; align-items: start; }
+    @media (min-width: 860px) { .maker-grid { grid-template-columns: 1.05fr 0.95fr; } }
+    .preview-box { background: #0c0a07; border: 2px solid var(--border-strong); border-radius: 18px; padding: 12px; text-align: center; }
+    .preview-box canvas { width: 100%; max-width: 460px; height: auto; margin: 0 auto; border-radius: 12px; display: block; }
+    .sticker-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn { background: #100d09; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .chip-btn.active { background: var(--gold); color: #161005; border-color: var(--gold-bright); }
+    .upload-box { display: block; border: 2px dashed var(--border-strong); border-radius: 14px; padding: 16px; text-align: center; background: rgba(245,185,56,0.06); cursor: pointer; font-weight: 800; color: var(--gold-bright); }
+    .upload-box input { display: none; }
+  </style>
+
+  <section class="section" style="padding-top: 22px;">
+    <div class="container">
+      <span class="eyebrow">📸 100% In-Browser • Private &amp; Free</span>
+      <h1>Sheru Bhai <span class="gold-text">Photo Maker</span></h1>
+      <p style="max-width: 680px;">
+        Apni photo chuno aur seconds mein <strong>Sheru Bhai ke saath viral DP ya WhatsApp Status</strong> banao. Zero server upload — sab kuch aapke browser mein hota hai!
+      </p>
+
+      <div class="maker-grid" style="margin-top: 18px;">
+        <!-- Preview -->
+        <div class="preview-box">
+          <canvas id="photoCanvas" width="1080" height="1080" aria-label="Sheru Bhai Photo Maker Preview"></canvas>
+          <div class="cta-row" style="justify-content:center; margin-top:14px;">
+            <button id="dlPhotoBtn" class="btn btn-gold" type="button">⬇️ Download HD PNG</button>
+            <button id="sharePhotoBtn" class="btn btn-wa" type="button">📲 Share Photo</button>
+          </div>
+          <p style="font-size:0.8rem; margin:10px 0 0;">🔒 Privacy Guaranteed: Aapki photo kabhi upload nahi hoti.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="card" style="display:grid; gap:16px;">
+          <label class="upload-box">
+            <input id="photoUpload" type="file" accept="image/*" />
+            📁 Apni Photo Upload Karo (Gallery / Camera)
+            <span id="uploadStatus" style="display:block; font-size:0.8rem; color:var(--muted); font-weight:600; margin-top:4px;">Abhi sample preview chal raha hai — apni photo select karo!</span>
+          </label>
+
+          <div>
+            <label class="field-label" for="frameSelect">1. Frame / Layout Chuno:</label>
+            <select id="frameSelect">
+              <option value="side">🦁 Side-by-Side with Sheru Bhai (1:1 Viral)</option>
+              <option value="vip">🔨 Auction VIP Gold Frame (1:1)</option>
+              <option value="aura">✨ Aura +999999 Meme Card (1:1)</option>
+              <option value="status">📱 WhatsApp Status / Reels (9:16 Vertical)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="presetQuote">2. Viral Dialogue Chuno (ya apna likho):</label>
+            <select id="presetQuote" style="margin-bottom:8px;">
+              <option value="Meri boli, ek arab! 🔨👑">Meri boli, ek arab! 🔨👑</option>
+              <option value="Das hazaar crore? Double likho! 💸">Das hazaar crore? Double likho! 💸</option>
+              <option value="Sheru Bhai ke saath full protocol! 🦁">Sheru Bhai ke saath full protocol! 🦁</option>
+              <option value="Arban kharban tarban! ✨">Arban kharban tarban! ✨</option>
+              <option value="Ab ye mera school hai! 🏫">Ab ye mera school hai! 🏫</option>
+              <option value="Entry nahi, poora protocol hai bhai! 🚁">Entry nahi, poora protocol hai bhai! 🚁</option>
+            </select>
+            <input id="customQuote" type="text" maxlength="55" placeholder="Ya apna custom dialogue likho..." />
+          </div>
+
+          <div>
+            <label class="field-label" for="nameTag">3. Apna Naam Badge (Optional):</label>
+            <input id="nameTag" type="text" maxlength="24" placeholder="e.g. BOSS SAAD" />
+          </div>
+
+          <div>
+            <span class="field-label">4. Stickers On/Off Karo:</span>
+            <div class="sticker-grid" id="stickerBtns">
+              <button type="button" class="chip-btn active" data-sticker="crown">👑 Gold Crown</button>
+              <button type="button" class="chip-btn active" data-sticker="aura">✨ AURA +∞</button>
+              <button type="button" class="chip-btn" data-sticker="paddle">🔨 Auction Paddle</button>
+              <button type="button" class="chip-btn" data-sticker="money">💵 Dollar Rain</button>
+              <button type="button" class="chip-btn" data-sticker="vip">🏆 VIP BOSS</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="goldTint">5. Royal Gold Glow Filter: <span id="tintVal">15%</span></label>
+            <input id="goldTint" type="range" min="0" max="45" value="15" style="width:100%; accent-color:#f5b938;" />
+          </div>
+        </div>
+      </div>
+
+      <AdSlot label="Photo Maker Ad Slot (AdSense Ready)" />
+
+      <div class="card" style="margin-top:20px;">
+        <h2>Want an AI-Generated 3D Selfie With Sheru Bhai?</h2>
+        <p>Agar aap Gemini ya ChatGPT mein apni photo daal kar 3D movie-style scene banana chahte ho, toh hamare ready-to-paste prompts dekho:</p>
+        <a href="/prompts/" class="btn btn-outline btn-sm">✨ Open Gemini &amp; ChatGPT Prompts →</a>
+      </div>
+
+      <FaqSection items={faqs} />
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const canvas = document.getElementById("photoCanvas");
+      const ctx = canvas.getContext("2d");
+      let userImg = null;
+      const activeStickers = new Set(["crown", "aura"]);
+
+      const sheruPose = new Image();
+      sheruPose.crossOrigin = "anonymous";
+      sheruPose.src = "/images/sheru-pose.jpg";
+      sheruPose.onload = render;
+
+      const sheruHero = new Image();
+      sheruHero.crossOrigin = "anonymous";
+      sheruHero.src = "/images/sheru-hero.jpg";
+      sheruHero.onload = render;
+
+      const $ = (id) => document.getElementById(id);
+
+      function drawCover(img, x, y, w, h) {
+        if (!img || !img.naturalWidth) return;
+        const ir = img.naturalWidth / img.naturalHeight;
+        const br = w / h;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (ir > br) {
+          sw = img.naturalHeight * br;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = img.naturalWidth / br;
+          sy = (img.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      }
+
+      function drawSamplePlaceholder(x, y, w, h) {
+        const g = ctx.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, "#231b11");
+        g.addColorStop(1, "#100c07");
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = "rgba(245,185,56,0.18)";
+        ctx.beginPath();
+        ctx.arc(x + w / 2, y + h * 0.4, Math.min(w, h) * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#f5b938";
+        ctx.font = "800 34px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("YOUR PHOTO HERE", x + w / 2, y + h * 0.56);
+        ctx.fillStyle = "#c9beaa";
+        ctx.font = "600 24px system-ui, sans-serif";
+        ctx.fillText("Upload from gallery ↑", x + w / 2, y + h * 0.62);
+      }
+
+      function render() {
+        const frame = $("frameSelect").value;
+        const W = 1080;
+        const H = frame === "status" ? 1920 : 1080;
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+
+        ctx.fillStyle = "#0b0907";
+        ctx.fillRect(0, 0, W, H);
+
+        if (frame === "side") {
+          // Left: User, Right: Sheru Bhai
+          if (userImg) drawCover(userImg, 0, 0, W / 2, H);
+          else drawSamplePlaceholder(0, 0, W / 2, H);
+          drawCover(sheruPose, W / 2, 0, W / 2, H);
+
+          // Gold center split glow
+          const splitGrad = ctx.createLinearGradient(W / 2 - 22, 0, W / 2 + 22, 0);
+          splitGrad.addColorStop(0, "rgba(245,185,56,0)");
+          splitGrad.addColorStop(0.5, "rgba(245,185,56,0.95)");
+          splitGrad.addColorStop(1, "rgba(245,185,56,0)");
+          ctx.fillStyle = splitGrad;
+          ctx.fillRect(W / 2 - 6, 0, 12, H);
+        } else {
+          if (userImg) drawCover(userImg, 0, 0, W, H);
+          else drawSamplePlaceholder(0, 0, W, H);
+        }
+
+        // Gold tint filter
+        const tint = Number($("goldTint").value) / 100;
+        if (tint > 0) {
+          ctx.fillStyle = "rgba(245, 175, 35, " + (tint * 0.38).toFixed(3) + ")";
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Bottom dark gradient for crisp text readability
+        const botGrad = ctx.createLinearGradient(0, H * 0.58, 0, H);
+        botGrad.addColorStop(0, "rgba(0,0,0,0)");
+        botGrad.addColorStop(0.65, "rgba(11,9,7,0.78)");
+        botGrad.addColorStop(1, "rgba(11,9,7,0.96)");
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, H * 0.58, W, H * 0.42);
+
+        // Luxury Gold Border
+        ctx.strokeStyle = "#f5b938";
+        ctx.lineWidth = 18;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.strokeStyle = "rgba(255,217,120,0.5)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+
+        // Corner Sheru Bhai medallion for VIP / Status / Aura modes
+        if (frame !== "side" && sheruHero.complete && sheruHero.naturalWidth > 0) {
+          const r = frame === "status" ? 135 : 115;
+          const cx = W - r - 56;
+          const cy = r + 60;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(sheruHero, cx - r, cy - r, r * 2, r * 2);
+          ctx.restore();
+          ctx.strokeStyle = "#ffd978";
+          ctx.lineWidth = 9;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Top Left Header Pill
+        ctx.fillStyle = "rgba(11,9,7,0.85)";
+        ctx.strokeStyle = "#f5b938";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(56, 56, 450, 66, 33);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffd978";
+        ctx.font = "900 30px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(frame === "aura" ? "✨ AURA +999999 MODE" : "🦁 SHERU BHAI PROTOCOL", 82, 100);
+
+        // Stickers
+        ctx.textAlign = "center";
+        if (activeStickers.has("crown")) {
+          ctx.font = "110px system-ui, sans-serif";
+          ctx.fillText("👑", frame === "side" ? W * 0.25 : W * 0.5, frame === "status" ? 310 : 210);
+        }
+        if (activeStickers.has("aura")) {
+          ctx.save();
+          ctx.translate(200, H - 310);
+          ctx.rotate(-0.08);
+          ctx.fillStyle = "#f5b938";
+          ctx.beginPath();
+          ctx.roundRect(-130, -34, 260, 68, 16);
+          ctx.fill();
+          ctx.fillStyle = "#140e04";
+          ctx.font = "900 34px system-ui, sans-serif";
+          ctx.fillText("AURA +∞ 🔥", 0, 12);
+          ctx.restore();
+        }
+        if (activeStickers.has("paddle")) {
+          ctx.font = "95px system-ui, sans-serif";
+          ctx.fillText("🔨", W - 130, H - 300);
+        }
+        if (activeStickers.has("money")) {
+          ctx.font = "72px system-ui, sans-serif";
+          ctx.fillText("💵", 120, 260);
+          ctx.fillText("💰", W - 120, H * 0.52);
+          ctx.fillText("💵", 140, H * 0.58);
+        }
+        if (activeStickers.has("vip")) {
+          ctx.save();
+          ctx.translate(W - 210, H - 235);
+          ctx.rotate(0.08);
+          ctx.strokeStyle = "#ffd978";
+          ctx.lineWidth = 6;
+          ctx.fillStyle = "rgba(18,13,6,0.9)";
+          ctx.beginPath();
+          ctx.roundRect(-135, -34, 270, 68, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffd978";
+          ctx.font = "900 32px system-ui, sans-serif";
+          ctx.fillText("🏆 VIP BOSS", 0, 11);
+          ctx.restore();
+        }
+
+        // Name tag + Dialogue Banner
+        const name = ($("nameTag").value || "").trim();
+        const custom = ($("customQuote").value || "").trim();
+        const quote = custom || $("presetQuote").value;
+
+        if (name) {
+          ctx.fillStyle = "#f5b938";
+          ctx.font = "900 40px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("★ " + name.toUpperCase() + " ★", W / 2, H - 200);
+        }
+
+        // Dialogue box
+        ctx.fillStyle = "rgba(11,9,7,0.88)";
+        ctx.strokeStyle = "#f5b938";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(64, H - 170, W - 128, 92, 20);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 38px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText('"' + quote + '"', W / 2, H - 110, W - 170);
+
+        // Watermark
+        ctx.fillStyle = "rgba(255, 217, 120, 0.85)";
+        ctx.font = "700 24px system-ui, sans-serif";
+        ctx.fillText("Made on sherubhaigame.pages.dev/photo-maker/", W / 2, H - 44);
+      }
+
+      $("photoUpload").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            userImg = img;
+            $("uploadStatus").textContent = "✅ Photo loaded: " + file.name;
+            render();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      ["frameSelect", "presetQuote", "customQuote", "nameTag"].forEach((id) => {
+        $(id).addEventListener("input", render);
+        $(id).addEventListener("change", render);
+      });
+
+      $("goldTint").addEventListener("input", () => {
+        $("tintVal").textContent = $("goldTint").value + "%";
+        render();
+      });
+
+      $("stickerBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-sticker]");
+        if (!btn) return;
+        const key = btn.dataset.sticker;
+        if (activeStickers.has(key)) {
+          activeStickers.delete(key);
+          btn.classList.remove("active");
+        } else {
+          activeStickers.add(key);
+          btn.classList.add("active");
+        }
+        render();
+      });
+
+      $("dlPhotoBtn").addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.download = "sheru-bhai-photo.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        if (window.showToast) window.showToast("Sheru Bhai Photo downloaded! 📸👑");
+      });
+
+      $("sharePhotoBtn").addEventListener("click", async () => {
+        try {
+          const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+          if (blob && navigator.canShare) {
+            const file = new File([blob], "sheru-bhai-photo.png", { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: "Sheru Bhai Photo",
+                text: "Meri Sheru Bhai wali photo dekho! Tum bhi banao: https://sherubhaigame.pages.dev/photo-maker/",
+                files: [file],
+              });
+              return;
+            }
+          }
+        } catch (_) {}
+        $("dlPhotoBtn").click();
+      });
+
+      render();
+    })();
+  </script>
+</BaseLayout>
