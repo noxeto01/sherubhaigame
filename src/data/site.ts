@@ -1,8 +1,8 @@
 export const SITE = {
   name: "Sheru Bhai Hub",
   tagline: "Meri Boli, Ek Arab! — Auction Game, Photo Maker & Dialogues",
-  url: "https://sherubhaigame.pages.dev",
-  ogImage: "https://sherubhaigame.pages.dev/images/og-share.jpg",
+  url: "https://sherubhai-boli.pages.dev",
+  ogImage: "https://sherubhai-boli.pages.dev/images/og-share.jpg",
   locale: "en_IN",
 };
 

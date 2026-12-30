@@ -7,7 +7,7 @@ const appSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "Sheru Bhai Photo Maker — Frames, Stickers & Dialogue Overlay",
-  url: "https://sherubhaigame.pages.dev/photo-maker/",
+  url: "https://sherubhai-boli.pages.dev/photo-maker/",
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any (In-Browser HTML5 Canvas)",
   offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
@@ -345,7 +345,7 @@ const faqs = [
         // Watermark
         ctx.fillStyle = "rgba(255, 217, 120, 0.85)";
         ctx.font = "700 24px system-ui, sans-serif";
-        ctx.fillText("Made on sherubhaigame.pages.dev/photo-maker/", W / 2, H - 44);
+        ctx.fillText("Made on sherubhai-boli.pages.dev/photo-maker/", W / 2, H - 44);
       }
 
       $("photoUpload").addEventListener("change", (e) => {
@@ -404,7 +404,7 @@ const faqs = [
             if (navigator.canShare({ files: [file] })) {
               await navigator.share({
                 title: "Sheru Bhai Photo",
-                text: "Meri Sheru Bhai wali photo dekho! Tum bhi banao: https://sherubhaigame.pages.dev/photo-maker/",
+                text: "Meri Sheru Bhai wali photo dekho! Tum bhi banao: https://sherubhai-boli.pages.dev/photo-maker/",
                 files: [file],
               });
               return;

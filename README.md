@@ -1,4 +1,4 @@
-# Sheru Bhai Hub (sherubhaigame.pages.dev)
+# Sheru Bhai Hub (sherubhai-boli.pages.dev)
 
 Unofficial fan-made Hinglish & Hindi hub for the viral Sheru Bhai trend, built with Astro 5 and deployed to Cloudflare Pages.
 

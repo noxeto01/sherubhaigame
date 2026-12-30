@@ -7,7 +7,7 @@ const gameSchema = {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   name: "Sheru Bhai Auction Game — Meri Boli, Ek Arab!",
-  url: "https://sherubhaigame.pages.dev/game/",
+  url: "https://sherubhai-boli.pages.dev/game/",
   genre: ["Arcade", "Clicker", "Casual"],
   playMode: "SinglePlayer",
   applicationCategory: "Game",
@@ -543,7 +543,7 @@ const faqs = [
 
         ctx.fillStyle = "#f5b938";
         ctx.font = "800 30px system-ui, sans-serif";
-        ctx.fillText("Play Free: sherubhaigame.pages.dev/game/", W / 2, 994);
+        ctx.fillText("Play Free: sherubhai-boli.pages.dev/game/", W / 2, 994);
       }
 
       function endGame(wonAll) {
@@ -568,7 +568,7 @@ const faqs = [
 
         drawResultCard(wonAll, levelsCleared);
 
-        const shareMsg = "Meri boli " + highestBidLabel + " — " + rank.title + " 🦁👑 (" + playerName + " • Aura +" + auraScore.toLocaleString("en-IN") + ")! Tu mujhse zyada boli laga ke dikha: https://sherubhaigame.pages.dev/game/";
+        const shareMsg = "Meri boli " + highestBidLabel + " — " + rank.title + " 🦁👑 (" + playerName + " • Aura +" + auraScore.toLocaleString("en-IN") + ")! Tu mujhse zyada boli laga ke dikha: https://sherubhai-boli.pages.dev/game/";
         $("waShareLink").href = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
       }
 
@@ -653,7 +653,7 @@ const faqs = [
             if (navigator.canShare({ files: [file] })) {
               await navigator.share({
                 title: "Sheru Bhai Auction Result",
-                text: "Meri boli " + highestBidLabel + "! Tu hara ke dikha: https://sherubhaigame.pages.dev/game/",
+                text: "Meri boli " + highestBidLabel + "! Tu hara ke dikha: https://sherubhai-boli.pages.dev/game/",
                 files: [file],
               });
               return;

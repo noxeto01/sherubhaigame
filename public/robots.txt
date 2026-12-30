@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sherubhaigame.pages.dev/sitemap-index.xml
+Sitemap: https://sherubhai-boli.pages.dev/sitemap-index.xml
