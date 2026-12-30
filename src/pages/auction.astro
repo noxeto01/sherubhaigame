@@ -7,7 +7,7 @@ const gameSchema = {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   name: "Sheru Bhai Auction Game — Meri Boli, Ek Arab!",
-  url: "https://sherubhai-boli.pages.dev/game/",
+  url: "https://sherubhai-boli.pages.dev/auction/",
   genre: ["Arcade", "Clicker", "Casual"],
   playMode: "SinglePlayer",
   applicationCategory: "Game",
@@ -34,7 +34,7 @@ const faqs = [
 <BaseLayout
   title="Sheru Bhai Auction Game Online — Meri Boli, Ek Arab! (Play Free)"
   description="Play Sheru Bhai Game online in your browser! Bid Arab, Kharab, Neel, Padma & Shankh against rich rivals, unlock 'Double Likho!' power-up, and download your viral WhatsApp Result Card."
-  canonicalPath="/game/"
+  canonicalPath="/auction/"
   schema={gameSchema}
 >
   <style>
@@ -543,7 +543,7 @@ const faqs = [
 
         ctx.fillStyle = "#f5b938";
         ctx.font = "800 30px system-ui, sans-serif";
-        ctx.fillText("Play Free: sherubhai-boli.pages.dev/game/", W / 2, 994);
+        ctx.fillText("Play Free: sherubhai-boli.pages.dev/auction/", W / 2, 994);
       }
 
       function endGame(wonAll) {
@@ -568,7 +568,7 @@ const faqs = [
 
         drawResultCard(wonAll, levelsCleared);
 
-        const shareMsg = "Meri boli " + highestBidLabel + " — " + rank.title + " 🦁👑 (" + playerName + " • Aura +" + auraScore.toLocaleString("en-IN") + ")! Tu mujhse zyada boli laga ke dikha: https://sherubhai-boli.pages.dev/game/";
+        const shareMsg = "Meri boli " + highestBidLabel + " — " + rank.title + " 🦁👑 (" + playerName + " • Aura +" + auraScore.toLocaleString("en-IN") + ")! Tu mujhse zyada boli laga ke dikha: https://sherubhai-boli.pages.dev/auction/";
         $("waShareLink").href = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
       }
 
@@ -653,7 +653,7 @@ const faqs = [
             if (navigator.canShare({ files: [file] })) {
               await navigator.share({
                 title: "Sheru Bhai Auction Result",
-                text: "Meri boli " + highestBidLabel + "! Tu hara ke dikha: https://sherubhai-boli.pages.dev/game/",
+                text: "Meri boli " + highestBidLabel + "! Tu hara ke dikha: https://sherubhai-boli.pages.dev/auction/",
                 files: [file],
               });
               return;

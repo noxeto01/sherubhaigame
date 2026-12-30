@@ -1,17 +1,17 @@
 export const SITE = {
   name: "Sheru Bhai Hub",
-  tagline: "Meri Boli, Ek Arab! — Auction Game, Photo Maker & Dialogues",
+  tagline: "Play Sheru Bhai Game Online (No Download) — Royal City Rush!",
   url: "https://sherubhai-boli.pages.dev",
-  ogImage: "https://sherubhai-boli.pages.dev/images/og-share.jpg",
+  ogImage: "https://sherubhai-boli.pages.dev/images/og-game.jpg",
   locale: "en_IN",
 };
 
 export const NAV_LINKS = [
-  { href: "/game/", label: "Auction Game" },
-  { href: "/photo-maker/", label: "Photo Maker" },
+  { href: "/sheru-bhai-game-online/", label: "Play Game" },
+  { href: "/auction/", label: "Auction" },
+  { href: "/games/", label: "3D Apps" },
   { href: "/dialogue-generator/", label: "Dialogues" },
+  { href: "/photo-maker/", label: "Photo Maker" },
   { href: "/prompts/", label: "AI Prompts" },
-  { href: "/games/", label: "Play Store Games" },
   { href: "/who-is-sheru-bhai/", label: "Kaun Hai?" },
-  { href: "/net-worth/", label: "Net Worth" },
 ];
