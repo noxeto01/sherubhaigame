@@ -1,0 +1,485 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const gameSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  name: "Sheru Bhai City 3D — Open-World Browser Game",
+  alternateName: ["Sheru Bhai Game 3D", "Sheru Bhai Open World Game", "शेरू भाई 3डी गेम"],
+  url: "https://sherubhai-boli.pages.dev/sheru-bhai-city-3d/",
+  image: "https://sherubhai-boli.pages.dev/images/og-city-3d.jpg",
+  genre: ["Open World", "Action", "3D Driving", "Sandbox"],
+  playMode: "SinglePlayer",
+  applicationCategory: "Game",
+  operatingSystem: "Android, iOS, Windows, macOS (WebGL Browser)",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  description: "Play Sheru Bhai City 3D online without download! Explore a low-poly 3D Indian city on foot or in Sheru Bhai's white-gold supercar, royal bike, and 4x4 jeep. Complete 4 missions, dodge traffic, and unlock vehicles.",
+};
+
+const faqs = [
+  {
+    q: "How do I play Sheru Bhai Game 3D online without download?",
+    a: "Tap 'PLAY 3D OPEN WORLD' above! The lightweight Three.js 3D engine loads right inside Chrome or Safari with zero APK or Play Store download. Use the left joystick (or WASD on PC) to walk around or drive Sheru Bhai's white-gold supercar.",
+  },
+  {
+    q: "Will Sheru Bhai City 3D run smoothly on a 2GB or 3GB RAM Android phone?",
+    a: "Yes! We built the city with low-poly geometry, InstancedMesh palm trees and streetlights, distance fog, and an adaptive Quality toggle (High / Low) that automatically drops pixel ratio if your phone's FPS dips.",
+  },
+  {
+    q: "How do I enter/exit the supercar and start missions?",
+    a: "Tap the 🚗 Drive button (or press E on PC) anytime to hop into your supercar, bike, or 4x4 jeep — if your vehicle is far away, it summons right beside you! Tap 🎯 Mission (or press M) to cycle through 4 missions: Money Bag Rush, Rival Checkpoint Race, Escape the Goons, and Auction Boli Delivery.",
+  },
+  {
+    q: "शेरू भाई 3डी ओपन वर्ल्ड गेम मोबाइल में कैसे खेलें?",
+    a: "ऊपर दिए गए 'PLAY 3D OPEN WORLD' बटन पर क्लिक करें। बाईं ओर के जॉयस्टिक से शेरू भाई को चलाएं, 🚗 बटन से व्हाइट-गोल्ड सुपरकार या रॉयल बाइक में बैठें और 🎯 मिशन पूरा करके कॉइन्स जीतें!",
+  },
+];
+---
+<BaseLayout
+  title="Sheru Bhai City 3D — Play Open-World 3D Game Online (No Download)"
+  description="Play Sheru Bhai Game 3D online without download! Explore a low-poly 3D Indian city as Sheru Bhai on foot or in a white-gold supercar, desi bike & 4x4 jeep. 4 missions, minimap & mobile joystick!"
+  canonicalPath="/sheru-bhai-city-3d/"
+  ogImage="https://sherubhai-boli.pages.dev/images/og-city-3d.jpg"
+  schema={gameSchema}
+>
+  <style>
+    .city-wrap { max-width: 980px; margin: 0 auto; }
+    .city-stage {
+      position: relative;
+      width: 100%;
+      background: #0d090f;
+      border: 2px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.7), 0 0 32px rgba(245,185,56,0.16);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .city-stage:fullscreen { border-radius: 0; height: 100vh; }
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: min(68vh, 540px);
+      min-height: 360px;
+      background: #1b1124;
+    }
+    .city-stage:fullscreen .canvas-box { height: 100vh; max-height: none; }
+    .canvas-box canvas#cityCanvas { width: 100%; height: 100%; display: block; }
+
+    /* Top HUD */
+    .hud-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .hud-left, .hud-right { display: flex; flex-wrap: wrap; gap: 5px; pointer-events: auto; }
+    .hud-right { flex-direction: column; align-items: flex-end; }
+    .hud-chip {
+      background: rgba(11, 9, 7, 0.84);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      backdrop-filter: blur(4px);
+    }
+    .hud-btn {
+      background: rgba(11, 9, 7, 0.86);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      cursor: pointer;
+    }
+    .minimap {
+      width: 92px;
+      height: 92px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: rgba(11, 9, 7, 0.88);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Mission HUD + Banner */
+    .mission-hud {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 9, 7, 0.88);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 6px 12px;
+      text-align: center;
+      z-index: 6;
+      max-width: 240px;
+      pointer-events: none;
+    }
+    .city-banner {
+      position: absolute;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 9, 7, 0.9);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    /* Virtual Joystick + Touch Action Cluster */
+    .touch-ui {
+      position: absolute;
+      inset: auto 0 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 12px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .joy-base {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: rgba(11, 9, 7, 0.58);
+      border: 2px solid rgba(245, 185, 56, 0.65);
+      display: grid;
+      place-items: center;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .joy-knob {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    .action-pad {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      pointer-events: auto;
+    }
+    .act-btn {
+      background: rgba(16, 12, 8, 0.85);
+      border: 1.5px solid var(--border-strong);
+      color: var(--gold-bright);
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      min-width: 78px;
+    }
+    .act-btn:active { background: var(--gold); color: #160f04; }
+    .act-btn.primary { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #160f04; border-color: #fff3c4; }
+
+    /* Overlays */
+    .city-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 8, 12, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      z-index: 15;
+      overflow-y: auto;
+    }
+    .city-overlay.hidden, .hidden { display: none !important; }
+    .cover-3d {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      margin-bottom: 12px;
+    }
+    .shop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #1a140d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: left;
+      width: 100%;
+    }
+    .landscape-tip {
+      display: none;
+      margin-bottom: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(245, 185, 56, 0.14);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (orientation: portrait) and (max-width: 600px) {
+      .landscape-tip { display: flex; }
+      .canvas-box { height: min(58vh, 460px); min-height: 340px; }
+      .minimap { width: 74px; height: 74px; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      .city-wrap > div:first-child { display: none; }
+      .site-header { display: none; }
+      .section { padding-top: 4px !important; }
+      .canvas-box { height: 78vh; min-height: 260px; }
+      .joy-base { width: 88px; height: 88px; }
+      .joy-knob { width: 38px; height: 38px; }
+      .act-btn { padding: 7px 8px; font-size: 0.76rem; min-width: 68px; }
+      .minimap { width: 72px; height: 72px; }
+    }
+  </style>
+
+  <section class="section" style="padding-top: 14px;">
+    <div class="container city-wrap">
+      <div style="text-align:center; margin-bottom: 10px;">
+        <h1 style="margin-bottom: 4px; font-size: clamp(1.35rem, 4.2vw, 2.2rem);">
+          Sheru Bhai <span class="gold-text">City 3D</span> — Open World Game Online
+        </h1>
+      </div>
+
+      <div id="landscapeTip" class="landscape-tip">
+        <span>📱 Tip: Rotate your phone sideways (landscape) for the widest 3D city view!</span>
+        <button id="dismissTip" type="button" class="hud-btn">✕</button>
+      </div>
+
+      <div id="cityStage" class="city-stage">
+        <div id="canvasBox" class="canvas-box">
+          <canvas id="cityCanvas" aria-label="Sheru Bhai City 3D Open World Canvas"></canvas>
+
+          <!-- LIVE HUD (hidden until playing) -->
+          <div id="liveHud" class="hidden">
+            <div class="hud-top">
+              <div class="hud-left">
+                <span class="hud-chip">🪙 <span id="hudCoins">0</span></span>
+                <span class="hud-chip">🎯 <span id="hudMissions">0</span></span>
+                <span class="hud-chip" id="hudSpeed">On Foot</span>
+                <span class="hud-chip" id="hudFps">60 FPS</span>
+              </div>
+              <div class="hud-right">
+                <div style="display:flex; gap:4px;">
+                  <button id="qualityBtn" class="hud-btn" type="button">✨ High</button>
+                  <button id="muteBtn" class="hud-btn" type="button">🔊</button>
+                  <button id="pauseBtn" class="hud-btn" type="button">⏸️</button>
+                  <button id="fsBtn" class="hud-btn" type="button">⛶</button>
+                </div>
+                <canvas id="minimap" class="minimap" width="110" height="110" aria-label="City Minimap"></canvas>
+              </div>
+            </div>
+
+            <div id="missionHud" class="mission-hud hidden">
+              <div id="missionTitle" style="font-size:0.8rem; font-weight:900; color:var(--gold-bright);">🎯 Mission</div>
+              <div id="missionDesc" style="font-size:0.74rem; color:#fff;"></div>
+              <div id="missionTimer" style="font-size:0.8rem; font-weight:900; color:#4ade80;">45.0s</div>
+            </div>
+
+            <div id="cityBanner" class="city-banner hidden"></div>
+
+            <!-- TOUCH JOYSTICK + ACTION PAD -->
+            <div class="touch-ui">
+              <div id="joyBase" class="joy-base" aria-label="Move Joystick">
+                <div id="joyKnob" class="joy-knob"></div>
+              </div>
+              <div class="action-pad">
+                <button id="btnCar" class="act-btn primary" type="button">🚗 Drive</button>
+                <button id="btnBoost" class="act-btn" type="button">🔥 Boost</button>
+                <button id="btnHorn" class="act-btn" type="button">📢 Horn</button>
+                <button id="btnMission" class="act-btn" type="button">🎯 Mission</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- START OVERLAY (Lazy-loads Three.js only when user clicks Play!) -->
+          <div id="startOverlay" class="city-overlay">
+            <picture>
+              <source srcset="/images/sheru-city-3d-cover.webp" type="image/webp" />
+              <img src="/images/sheru-city-3d-cover.jpg" alt="Low-poly 3D Sheru Bhai standing by his white-gold supercar and royal bike in an Indian city" class="cover-3d" width="600" height="338" fetchpriority="high" />
+            </picture>
+            <h2 class="gold-text" style="margin-bottom:4px; font-size:1.45rem;">SHERU BHAI CITY 3D</h2>
+            <p style="font-size:0.86rem; max-width:400px; margin-bottom:12px;">
+              Free 3D Indian open world! Walk on foot, drive Sheru Bhai's <strong>White-Gold Supercar, Royal Bike &amp; 4x4 Jeep</strong>, and complete 4 missions.
+            </p>
+            <button id="play3dBtn" class="btn btn-gold" type="button" style="font-size:1.1rem; padding:14px 26px;">
+              🚀 PLAY 3D OPEN WORLD
+            </button>
+            <p id="loadStatus" style="font-size:0.78rem; margin:10px 0 0; color:var(--gold);"></p>
+            <p id="errorBox" class="hidden" style="color:#ff8a8a; font-size:0.85rem; margin-top:8px;"></p>
+          </div>
+
+          <!-- PAUSE / GARAGE / SHARE CARD OVERLAY -->
+          <div id="pauseOverlay" class="city-overlay hidden" style="justify-content:flex-start; padding-top:14px;">
+            <h2 class="gold-text" style="margin-bottom:4px; font-size:1.25rem;">⏸️ PAUSED &amp; ROYAL GARAGE</h2>
+            <p id="pauseMsg" style="font-size:0.82rem; margin-bottom:8px;"></p>
+
+            <div style="width:100%; max-width:420px; display:grid; gap:6px; margin-bottom:10px;" id="garageList"></div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;">
+              <button id="resumeBtn" class="btn btn-gold btn-sm" type="button">▶️ Resume 3D City</button>
+              <a id="waShare" class="btn btn-wa btn-sm" href="#" target="_blank" rel="noopener noreferrer">📲 WhatsApp Share</a>
+              <button id="dlCardBtn" class="btn btn-outline btn-sm" type="button">⬇️ Save Score PNG</button>
+            </div>
+            <canvas id="shareCanvas" width="1080" height="1080" style="width:160px; height:160px; border-radius:12px; border:2px solid var(--gold);"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <AdSlot label="Below 3D Game Ad Slot (AdSense Ready)" />
+
+      <!-- SEO CONTENT -->
+      <section class="section" style="padding-bottom:10px;">
+        <div class="card" style="margin-bottom:18px;">
+          <h2>Play Sheru Bhai Game 3D Online (Open-World Browser Game)</h2>
+          <p>
+            Welcome to <strong>Sheru Bhai City 3D</strong> — a free, kid-safe low-poly <strong>sheru bhai open world game</strong> you can play right in your browser with zero download! Inspired by popular Indian 3D driving sandboxes, our original city features colorful Indian shops with Hindi/Hinglish signboards, desi auto-rickshaws cruising the lanes, palm-lined sunset streets, <strong>Sheru Bhai's Royal Marble Palace</strong>, and the <strong>Sheru Auction House</strong>.
+          </p>
+          <p style="margin-bottom:0;">
+            Explore on foot as Sheru Bhai in his iconic white suit, gold chain, and sunglasses, or tap <strong>🚗 Drive</strong> anytime to jump into your <strong>White-Gold Supercar</strong>, <strong>Royal Desi Bike</strong>, or <strong>Maharaja Gold 4x4 Jeep</strong>!
+          </p>
+        </div>
+
+        <div class="grid grid-2" style="margin-bottom:18px;">
+          <article class="card">
+            <h3>🕹️ Controls (Mobile &amp; PC)</h3>
+            <ul style="color:var(--muted); padding-left:18px; margin:0;">
+              <li><strong>Mobile Touch:</strong> Drag the left virtual joystick to walk or drive. Right buttons: <strong>🚗 Drive/Exit</strong>, <strong>🔥 Boost/Jump</strong>, <strong>📢 Horn</strong>, and <strong>🎯 Mission</strong>.</li>
+              <li><strong>PC Keyboard:</strong> <code>WASD</code> or <code>Arrow Keys</code> to move/steer, <code>E</code> to enter/exit car, <code>Shift</code>/<code>Space</code> to Boost/Jump, <code>H</code> for Horn, <code>M</code> for Mission, <code>P</code> to Pause.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>🎯 4 Open-World Missions</h3>
+            <ul style="color:var(--muted); padding-left:18px; margin:0;">
+              <li><strong>Money Bag Rush:</strong> Collect 5 glowing gold bags in 45s (+120 🪙).</li>
+              <li><strong>Rival Checkpoint Race:</strong> Race through 5 city checkpoints (+150 🪙).</li>
+              <li><strong>Escape the Goons:</strong> Outdrive the chasing black Goon SUVs for 20s (+180 🪙).</li>
+              <li><strong>Auction Boli Delivery:</strong> Carry the Ek Arab briefcase from Sheru Palace to the Auction House (+160 🪙).</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h2>शेरू भाई 3डी गेम ऑनलाइन (बिना डाउनलोड खेले) — Hindi Guide</h2>
+          <p style="margin-bottom:0;">
+            अगर आप <strong>शेरू भाई 3डी गेम (Sheru Bhai Open World 3D Game)</strong> बिना किसी भारी APK डाउनलोड के खेलना चाहते हैं, तो <strong>Sheru Bhai City 3D</strong> आपके लिए है। इसमें आपको पूरा भारतीय शहर, शेरू पैलेस, ऑक्शन हाउस, ऑटो-रिक्शा ट्रैफिक, व्हाइट-गोल्ड सुपरकार, रॉयल बाइक और 4 मज़ेदार मिशन मिलते हैं — वो भी 2GB/3GB RAM फोन पर स्मूद चलने के लिए Low/High ग्राफिक्स सेटिंग के साथ!
+          </p>
+        </div>
+
+        <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h3 style="margin-bottom:4px;">Want High-Speed Arcade Racing Too?</h3>
+            <p style="margin:0;">Try our 60fps 2D highway endless runner <strong>Royal City Rush</strong> or the classic Auction Game!</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="/sheru-bhai-game-online/" class="btn btn-gold btn-sm">🏎️ Royal City Rush</a>
+            <a href="/auction/" class="btn btn-outline btn-sm">🔨 Auction Game</a>
+            <a href="/games/" class="btn btn-outline btn-sm">🎮 Play Store Apps</a>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection items={faqs} />
+    </div>
+  </section>
+
+  <!-- Astro/Vite bundles & tree-shakes Three.js into a lazy chunk loaded ONLY on Play click -->
+  <script>
+    const playBtn = document.getElementById("play3dBtn");
+    const loadStatus = document.getElementById("loadStatus");
+    const dismissTip = document.getElementById("dismissTip");
+    if (dismissTip) {
+      dismissTip.addEventListener("click", () => {
+        const tip = document.getElementById("landscapeTip");
+        if (tip) tip.style.display = "none";
+      });
+    }
+
+    let launched = false;
+    if (playBtn) {
+      playBtn.addEventListener("click", async () => {
+        if (launched) return;
+        launched = true;
+        playBtn.setAttribute("disabled", "true");
+        if (loadStatus) loadStatus.textContent = "Loading 3D City engine...";
+        try {
+          const mod = await import("../scripts/sheru-city-3d.js");
+          const $ = (id: string) => document.getElementById(id);
+          const engine = mod.initSheruCity3D({
+            stage: $("cityStage"),
+            canvasBox: $("canvasBox"),
+            canvas: $("cityCanvas"),
+            minimap: $("minimap"),
+            shareCanvas: $("shareCanvas"),
+            hudCoins: $("hudCoins"),
+            hudMissions: $("hudMissions"),
+            hudSpeed: $("hudSpeed"),
+            hudFps: $("hudFps"),
+            missionHud: $("missionHud"),
+            missionTitle: $("missionTitle"),
+            missionDesc: $("missionDesc"),
+            missionTimer: $("missionTimer"),
+            banner: $("cityBanner"),
+            joyBase: $("joyBase"),
+            joyKnob: $("joyKnob"),
+            btnCar: $("btnCar"),
+            btnBoost: $("btnBoost"),
+            btnHorn: $("btnHorn"),
+            btnMission: $("btnMission"),
+            qualityBtn: $("qualityBtn"),
+            muteBtn: $("muteBtn"),
+            pauseBtn: $("pauseBtn"),
+            fsBtn: $("fsBtn"),
+            pauseOverlay: $("pauseOverlay"),
+            pauseMsg: $("pauseMsg"),
+            resumeBtn: $("resumeBtn"),
+            garageList: $("garageList"),
+            waShare: $("waShare"),
+            dlCardBtn: $("dlCardBtn"),
+            errorBox: $("errorBox"),
+          });
+          if (engine) {
+            (window as any).__sheru3d = engine;
+            $("startOverlay")?.classList.add("hidden");
+            $("liveHud")?.classList.remove("hidden");
+          }
+        } catch (err) {
+          launched = false;
+          playBtn.removeAttribute("disabled");
+          if (loadStatus) loadStatus.textContent = "Failed to load 3D engine. Please retry.";
+          console.error(err);
+        }
+      });
+    }
+  </script>
+</BaseLayout>
